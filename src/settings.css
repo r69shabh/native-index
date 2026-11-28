@@ -1,0 +1,18 @@
+.settings-main, .settings-header { width: min(100% - 36px, 628px); margin-inline: auto; }
+.settings-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
+.settings-main { padding: 22px 0 56px; }
+.settings-main h1 { font-size: clamp(36px, 6vw, 52px); letter-spacing: -.045em; margin: 0 0 22px; }
+.settings-section { margin-top: 10px; padding: clamp(16px, 4vw, 25px); border-radius: 24px; background: var(--surface-low); }
+.settings-title { display: flex; align-items: center; gap: 10px; }
+.settings-title .icon-symbol { color: var(--violet); }
+.settings-title h2 { font-size: 18px; margin: 0; letter-spacing: -.02em; }
+.settings-title + :is(.secondary-button, .settings-form) { margin-top: 13px; }
+.settings-section p { color: var(--muted); margin: 8px 0 10px; font-size: 14px; line-height: 1.55; }
+.settings-row, .settings-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.settings-actions { justify-content: flex-start; }
+.settings-form { display: grid; gap: 10px; }
+.settings-form label { display: grid; gap: 6px; font-weight: 650; font-size: 14px; }
+.settings-form input { width: 100%; min-height: 46px; padding: 9px 14px; color: var(--ink); background: var(--base); border: 1px solid var(--surface-high); border-radius: 13px; font-size: 16px; }
+.email-sign-in { margin-top: 15px; }
+.settings-meta, .settings-email { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.settings-section .account-error { color: light-dark(#92271a, #ffb1a4); }

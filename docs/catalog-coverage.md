@@ -7,15 +7,15 @@ The [Material You app list](https://github.com/nyas1/Material-You-app-list) supp
 | Imported app entries | 1,170 |
 | Material You | 852 |
 | Material 3 | 169 |
-| Expressive candidate | 144 |
-| Material 3 Expressive | 3 |
+| Expressive candidate | 143 |
+| Material 3 Expressive | 4 |
 | Unclassified | 2 |
-| Apps with verified screens | 22 |
-| Verified screens | 47 |
+| Apps with verified screens | 23 |
+| Verified screens | 52 |
 | Publisher previews | 1,769 |
 | Source images awaiting review | 2,620 |
-| Publisher icons | 710 |
-| Illustrated walkthroughs | 3 |
+| Publisher icons | 1,042 |
+| Illustrated walkthroughs | 4 |
 | App entries without source images | 207 |
 
 ## Sources and media

@@ -6,19 +6,36 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { crc32, deflateSync } from 'node:zlib';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { ElicitRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import { createServer } from '../mcp/server.mjs';
+import { accountVerifier } from '../mcp/account.mjs';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { fileURLToPath } from 'node:url';
 import { compileContributions } from '../scripts/compile-contributions.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 
-async function connect(t, env = {}) {
+async function connectProcess(t, entry, env = {}) {
   const client = new Client({ name: 'native-index-test', version: '1.0.0' });
   const transport = new StdioClientTransport({
-    command: process.execPath, args: ['mcp/stdio.mjs'], cwd: project,
+    command: process.execPath, args: [entry], cwd: project,
     env: { NATIVE_INDEX_ENABLE_DRAFTS: '0', NATIVE_INDEX_SITE_URL: 'https://index.example.org', ...env },
   });
   t.after(() => client.close());
+  await client.connect(transport);
+  return client;
+}
+
+async function connect(t, { drafts = false, workspace, form, authorize = async () => true } = {}) {
+  const client = new Client({ name: 'native-index-test', version: '1.0.0' }, {
+    capabilities: form ? { elicitation: { form: {} } } : {},
+  });
+  if (form) client.setRequestHandler(ElicitRequestSchema, form);
+  const [transport, peer] = InMemoryTransport.createLinkedPair();
+  const server = createServer({ drafts, workspace, authorize, siteUrl: 'https://index.example.org' });
+  t.after(async () => { await client.close(); await server.close(); });
+  await server.connect(peer);
   await client.connect(transport);
   return client;
 }
@@ -51,8 +68,9 @@ function png() {
   ]);
 }
 
-test('discovery over stdio links verified captures, components, and flows', async (t) => {
+test('authenticated discovery links verified captures, components, and flows', async (t) => {
   const client = await connect(t);
+  assert.equal(client.getServerVersion().name, 'native-index');
   const { tools } = await client.listTools();
   assert(!tools.some(({ name }) => ['stage_submission', 'validate_submission'].includes(name)));
   const filters = (await call(client, 'list_catalog_filters')).structuredContent;
@@ -71,6 +89,7 @@ test('discovery over stdio links verified captures, components, and flows', asyn
 
   const boxlore = (await call(client, 'get_app', { appId: 'boxlore' })).structuredContent;
   assert(boxlore.screens.every(({ origin }) => origin === 'publisher UI test render'));
+  assert.equal(new URL(boxlore.screens[0].asset.publisherImageUrl).protocol, 'https:');
   const result = await call(client, 'get_screen', { screenId: boxlore.screens[0].id, includeImage: true });
   assert.equal(result.structuredContent.url, 'https://index.example.org/apps/boxlore?screen=' + boxlore.screens[0].id);
   if (existsSync(path.join(project, 'public/catalog/boxlore'))) {
@@ -88,7 +107,7 @@ test('discovery over stdio links verified captures, components, and flows', asyn
   assert(flow.steps.length > 1 && flow.steps.every(({ url, source }) => url && source));
 });
 
-test('the contribution transport validates paths, provenance, and staging retries', async (t) => {
+test('authenticated contribution validates paths, provenance, and staging retries', async (t) => {
   const workspace = await mkdtemp(path.join(os.tmpdir(), 'native-index-test-'));
   const external = await mkdtemp(path.join(os.tmpdir(), 'native-index-external-'));
   t.after(() => Promise.all([workspace, external].map((directory) => rm(directory, { recursive: true, force: true }))));
@@ -97,11 +116,14 @@ test('the contribution transport validates paths, provenance, and staging retrie
   await writeFile(path.join(workspace, 'incomplete.png'), bytes.subarray(0, -12));
   await writeFile(path.join(external, 'outside.png'), bytes);
   await symlink(path.join(external, 'outside.png'), path.join(workspace, 'redirect.png'));
-  const client = await connect(t, { NATIVE_INDEX_ENABLE_DRAFTS: '1', NATIVE_INDEX_WORKSPACE: workspace });
+  const client = await connect(t, { drafts: true, workspace });
+  assert.equal(client.getServerVersion().name, 'native-index-contribute');
+  const fallback = (await call(client, 'open_contribution_form', { appId: 'algidy' })).structuredContent;
+  assert.equal(fallback.status, 'form unavailable');
   const available = (await client.listTools()).tools.map(({ name }) => name);
   assert(available.includes('stage_submission') && available.includes('validate_submission'));
   const image = {
-    file: 'capture.png', title: 'Inventory', source: 'https://publisher.example.org/app', origin: 'device',
+    file: 'capture.png', title: 'Inventory', tags: ['Empty state'], source: 'https://publisher.example.org/app', origin: 'device',
     rights: { basis: 'contributor-owned', credit: 'Example publisher', evidence: 'https://publisher.example.org/permission' },
     regions: [{ element: 'Top app bar', x: 0, y: 0.05, width: 1, height: 0.12 }],
   };
@@ -112,11 +134,12 @@ test('the contribution transport validates paths, provenance, and staging retrie
   assert.deepEqual(first, second);
   const manifest = JSON.parse(await readFile(path.join(first.path, 'contributions/apps/algidy', first.draftId + '.json'), 'utf8'));
   assert.equal(manifest.screens[0].height, 300);
+  assert.deepEqual(manifest.screens[0].tags, ['Empty state']);
   assert((await readFile(path.join(first.path, 'public', manifest.screens[0].file))).equals(bytes));
 
   for (const screens of [
     [{ ...image, file: 'redirect.png' }], [{ ...image, file: 'incomplete.png' }],
-    [{ ...image, origin: 'promo' }], [{ ...image, rights: undefined }], [image, image],
+    [{ ...image, tags: ['Empty state', 'empty state'] }], [{ ...image, origin: 'promo' }], [{ ...image, rights: undefined }], [image, image],
     [{ ...image, regions: [{ ...image.regions[0], x: 1 }] }],
   ]) assert((await client.callTool({ name: 'validate_submission', arguments: { submission: { ...submission, screens } } })).isError);
   const app = { name: 'Test app', description: 'A verified test description.', source: image.source, category: 'Tools', design: 'Material 3 Expressive' };
@@ -136,4 +159,67 @@ test('the contribution transport validates paths, provenance, and staging retrie
   await assert.rejects(compileContributions({ root: workspace, check: true }), /stale/);
   await writeFile(path.join(workspace, 'public', manifest.screens[0].file), bytes.subarray(0, -1));
   await assert.rejects(compileContributions({ root: workspace }), /incomplete/);
+});
+
+test('both actual stdio entry points deny all catalog access without a verified account', async (t) => {
+  for (const [entry, drafts] of [['mcp/design.mjs', false], ['mcp/contribute.mjs', true]]) {
+    const client = await connectProcess(t, entry, { NATIVE_INDEX_ENABLE_DRAFTS: '1', NATIVE_INDEX_ACCESS_TOKEN: '' });
+    const { tools } = await client.listTools();
+    assert.equal(tools.some(({ name }) => name === 'stage_submission'), drafts);
+    assert.equal((await client.callTool({ name: 'list_catalog_filters', arguments: {} })).isError, true);
+    await assert.rejects(client.readResource({ uri: 'native-index://screens/algidy-b2ac75cb9bd9b76f' }), /Sign in/);
+  }
+});
+
+test('account verification checks a trusted auth provider and rejects missing or unverified identities', async () => {
+  let provider = { id: 'account', app_metadata: { providers: ['github'] } };
+  const verify = accountVerifier({
+    url: 'https://auth.example.org', key: 'publishable-key',
+    fetchUser: async (url, options) => {
+      assert.equal(url.href, 'https://auth.example.org/auth/v1/user');
+      assert.equal(options.headers.Authorization, 'Bearer test.token.claim');
+      assert.equal(options.headers.apikey, 'publishable-key');
+      assert.equal(options.redirect, 'error');
+      return provider ? Response.json(provider) : new Response(null, { status: 401 });
+    },
+  });
+  assert(await verify('test.token.claim'));
+  assert(!await verify(undefined));
+  provider = { id: 'account', app_metadata: { providers: ['email'] } };
+  assert(!await verify('test.token.claim'));
+  provider.email_confirmed_at = '2026-11-28T00:00:00Z';
+  assert(await verify('test.token.claim'));
+  provider.is_anonymous = true;
+  assert(!await verify('test.token.claim'));
+  provider = undefined;
+  assert(!await verify('test.token.claim'));
+});
+
+test('a capable IDE receives a contribution form and can accept or decline it', async (t) => {
+  const workspace = await mkdtemp(path.join(os.tmpdir(), 'native-index-form-'));
+  t.after(() => rm(workspace, { recursive: true, force: true }));
+  await writeFile(path.join(workspace, 'actual.png'), png());
+  let decision = 'decline';
+  let authorized = true;
+  let shown = 0;
+  const client = await connect(t, { drafts: true, workspace, authorize: async () => authorized, form: async ({ params }) => {
+    shown++;
+    assert.equal(params.mode, 'form');
+    assert(params.requestedSchema.required.includes('rightsEvidence'));
+    if (decision === 'decline') return { action: 'decline' };
+    return { action: 'accept', content: {
+      screenFile: 'actual.png', title: 'Library', screenSource: 'https://publisher.example.org/app',
+      origin: 'device', credit: 'Publisher', rightsBasis: 'license',
+      rightsEvidence: 'https://publisher.example.org/rights', tags: 'Library, Empty state',
+    }};
+  } });
+  const request = { name: 'open_contribution_form', arguments: { appId: 'algidy' } };
+  assert.equal((await client.callTool(request)).structuredContent.status, 'decline');
+  decision = 'accept';
+  const draft = (await client.callTool(request)).structuredContent;
+  assert.equal(draft.screens, 1);
+  assert.equal(shown, 2);
+  authorized = false;
+  assert((await client.callTool(request)).isError);
+  assert.equal(shown, 2);
 });

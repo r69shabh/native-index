@@ -489,6 +489,23 @@
           }
         ]
       }
+    ],
+    "airsync": [
+      {
+        "id": "airsync-open-settings",
+        "title": "Open AirSync settings",
+        "description": "From device discovery, open the app settings.",
+        "steps": [
+          {
+            "screenId": "airsync-8967d24bcba594b2",
+            "action": "Tap Settings in the floating toolbar."
+          },
+          {
+            "screenId": "airsync-9d7fc7aec416ac39",
+            "action": "Review permissions, connection, and app preferences."
+          }
+        ]
+      }
     ]
   },
   "categories": {

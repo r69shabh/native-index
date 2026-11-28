@@ -501,6 +501,76 @@
           "height": 0.059
         }
       ]
+    },
+    "airsync-8967d24bcba594b2": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Floating toolbar",
+          "x": 0.225,
+          "y": 0.905,
+          "width": 0.56,
+          "height": 0.05
+        },
+        {
+          "element": "Card",
+          "x": 0.04,
+          "y": 0.207,
+          "width": 0.92,
+          "height": 0.14
+        }
+      ]
+    },
+    "airsync-9d7fc7aec416ac39": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Floating toolbar",
+          "x": 0.225,
+          "y": 0.905,
+          "width": 0.56,
+          "height": 0.05
+        },
+        {
+          "element": "Button group",
+          "x": 0.035,
+          "y": 0.208,
+          "width": 0.927,
+          "height": 0.066
+        }
+      ]
+    },
+    "airsync-7a08109a760df756": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": []
+    },
+    "airsync-a6798fbfd36ece0f": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": []
+    },
+    "airsync-6b6dc0849bfb3306": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Segmented list",
+          "x": 0.035,
+          "y": 0.237,
+          "width": 0.934,
+          "height": 0.23
+        },
+        {
+          "element": "Text field",
+          "x": 0.074,
+          "y": 0.621,
+          "width": 0.85,
+          "height": 0.073
+        }
+      ]
     }
   },
   "design": {
@@ -523,6 +593,24 @@
       "style": "Material 3",
       "source": "https://github.com/boxcreate/boxlore#readme",
       "note": "The publisher documents Material 3 as one of the app’s selectable appearance styles."
+    },
+    "airsync": {
+      "style": "Material 3 Expressive",
+      "source": "https://github.com/sameerasw/airsync-android/releases/tag/v2.0.33",
+      "note": "The publisher describes the Android redesign as Material Expressive."
     }
+  },
+  "descriptions": {
+    "airsync": "Share notifications, clipboard, and media controls between Android and Mac.",
+    "ilay-for-reddit": "A native Android client for Reddit.",
+    "metrolist": "An Android client for YouTube Music.",
+    "algidy": "Track food and expiry dates.",
+    "1money": "Track spending, accounts, and budgets.",
+    "boxlore": "Discover podcasts and follow topics.",
+    "fern": "Inspect Android device and system activity.",
+    "cofi": "Time your coffee brew.",
+    "pixelplayer": "Play and organize local music.",
+    "trainable": "Plan workouts and track training.",
+    "facedown": "Flip your phone to start a focus session."
   }
 }

@@ -2,6 +2,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
+import { verifyAccount } from './account.mjs';
+import { contributionForm } from './contribution-form.mjs';
 import { catalog, categories, designStyles, matches } from '../src/catalog.ts';
 import { prepareSubmission, stageSubmission, submissionSchema } from './contributions.mjs';
 
@@ -40,10 +42,10 @@ function categoryInfo(app) {
 function screenInfo(app, screen) {
   return {
     id: screen.id, appId: app.id, appName: app.name, title: screen.title, design: app.design, theme: screen.theme, elements: screen.elements,
-    regions: screen.regions ?? [], origin: screen.origin === 'publisher-render' ? 'publisher UI test render' : screen.capture || screen.origin === 'device' ? 'device capture' : 'reviewed app capture',
+    tags: screen.tags ?? [], regions: screen.regions ?? [], origin: screen.origin === 'publisher-render' ? 'publisher UI test render' : screen.capture || screen.origin === 'device' ? 'device capture' : 'reviewed app capture',
     viewport: screen.frame === 'rounded-device' ? { cornerRadiusX: 0.116, cornerRadiusY: 0.052 } : undefined,
     source: screen.source, capture: screen.capture, rights: screen.rights,
-    asset: screen.media.kind === 'image' ? { width: screen.media.width, height: screen.media.height, resourceUri: `native-index://screens/${screen.id}` } : undefined,
+    asset: screen.media.kind === 'image' ? { width: screen.media.width, height: screen.media.height, resourceUri: `native-index://screens/${screen.id}`, publisherImageUrl: screen.publisherImage } : undefined,
   };
 }
 function flowInfo(app, flow) {
@@ -59,10 +61,16 @@ async function imageContent(screen) {
   return { type: 'image', data: bytes.toString('base64'), mimeType: file.pathname.endsWith('.png') ? 'image/png' : 'image/webp' };
 }
 
-export function createServer({ drafts = false, workspace = project, siteUrl = 'http://127.0.0.1:4173' } = {}) {
-  const server = new McpServer({ name: 'native-index', version: '0.1.0' }, {
-    instructions: 'Search the Native Index Android catalog for authentic in-app imagery, annotated components, and illustrated flows. Use source links and disclose publisher test renders. Store and promotional images are excluded from verified screen discovery. Contributions are local drafts for human review.',
+export function createServer({ drafts = false, workspace = project, siteUrl = 'http://127.0.0.1:4173', authorize = verifyAccount } = {}) {
+  const server = new McpServer({ name: drafts ? 'native-index-contribute' : 'native-index', version: '0.1.0' }, {
+    instructions: drafts
+      ? 'Research Android apps and prepare reproducible catalog contributions. Use contribution_requirements, validate_submission, and stage_submission. Staged drafts can be submitted for GitHub review.'
+      : 'Find verified Android app screens, annotated components, and illustrated flows to inform native interface design. Inspect images and provenance, then adapt relevant patterns to the design brief. Identify publisher test renders when citing references.',
   });
+  const signIn = new URL('/settings', siteUrl).href;
+  const denied = () => `Sign in to Native Index and copy a current MCP access token in Settings. ${signIn}`;
+  const register = (name, config, handler) => server.registerTool(name, config, async (...args) =>
+    await authorize() ? handler(...args) : errorReply(denied()));
   const appLink = (app) => new URL('/apps/' + app.id, siteUrl).href;
   const screenLink = (app, screen, focus) => {
     const link = new URL(appLink(app));
@@ -71,7 +79,7 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
     return link.href;
   };
 
-  server.registerTool('list_catalog_filters', {
+  register('list_catalog_filters', {
     description: 'List Android categories, design families, component names, and coverage for verified screens and flows.',
     annotations: readOnly,
   }, async () => reply({
@@ -79,7 +87,7 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
     totals: { apps: catalog.length, appsWithScreens: catalog.filter((app) => app.screens.length).length, screens: screenList.length, flows: flowList.length },
   }));
 
-  server.registerTool('search_apps', {
+  register('search_apps', {
     description: 'Find Android apps by name, category, design family, package, or tags. Apps with verified screens rank first.',
     inputSchema: { query, category, design, verifiedOnly: z.boolean().default(false), ...paging },
     annotations: readOnly,
@@ -90,7 +98,7 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
     return reply(paginate(results, pagination));
   });
 
-  server.registerTool('get_app', {
+  register('get_app', {
     description: 'Read one app’s design evidence, verified screens, flow index, and source gallery counts.',
     inputSchema: { appId: id }, annotations: readOnly,
   }, async ({ appId }) => {
@@ -104,19 +112,19 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
     });
   });
 
-  server.registerTool('search_screens', {
-    description: 'Find verified in-app captures by app, screen title, design family, theme, or visible UI element. Store galleries are excluded.',
+  register('search_screens', {
+    description: 'Find verified in-app captures by app, screen title, design family, theme, visible UI element, or screen tag. Store galleries are excluded.',
     inputSchema: { query, category, design, appId: id.optional(), theme: z.enum(['Light', 'Dark']).optional(), element: z.string().max(72).optional(), ...paging },
     annotations: readOnly,
   }, async ({ query = '', category, design, appId, theme, element, ...pagination }) => {
     const found = screenList.filter(({ app, screen }) => (!appId || app.id === appId) && (!design || app.design === design) &&
       categoryMatches(app, category) && (!theme || screen.theme === theme) &&
       (!element || screen.elements.some((value) => value.toLowerCase() === element.toLowerCase())) &&
-      matches(query, app.name, screen.title, ...screen.elements));
+      matches(query, app.name, screen.title, ...screen.elements, ...(screen.tags ?? [])));
     return reply(paginate(found.map(({ app, screen }) => ({ ...screenInfo(app, screen), url: screenLink(app, screen) })), pagination));
   });
 
-  server.registerTool('get_screen', {
+  register('get_screen', {
     description: 'Return a verified screen, provenance, crop metadata, and an optional inline local image preview.',
     inputSchema: { screenId: id, includeImage: z.boolean().default(false) }, annotations: readOnly,
   }, async ({ screenId, includeImage }) => {
@@ -129,7 +137,7 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
     return result;
   });
 
-  server.registerTool('browse_ui_elements', {
+  register('browse_ui_elements', {
     description: 'Discover interface elements. With a component name, return its annotated crops and links to the full screens.',
     inputSchema: { element: z.string().trim().max(72).optional(), query, design, ...paging }, annotations: readOnly,
   }, async ({ element, query = '', design, ...pagination }) => {
@@ -143,7 +151,7 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
     return reply(paginate([...grouped].sort(([a], [b]) => a.localeCompare(b)).map(([name, examples]) => ({ name, examples })), pagination));
   });
 
-  server.registerTool('search_flows', {
+  register('search_flows', {
     description: 'Search the catalog’s illustrated Android walkthroughs.',
     inputSchema: { query, appId: id.optional(), design, ...paging }, annotations: readOnly,
   }, async ({ query = '', appId, design, ...pagination }) => reply(paginate(
@@ -151,7 +159,7 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
       .map(({ app, flow }) => flowInfo(app, flow)), pagination,
   )));
 
-  server.registerTool('get_flow', {
+  register('get_flow', {
     description: 'Read a walkthrough in step order, with source links to the verified screens in context.',
     inputSchema: { flowId: id }, annotations: readOnly,
   }, async ({ flowId }) => {
@@ -169,27 +177,39 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
   server.registerResource('Verified screen image', new ResourceTemplate('native-index://screens/{screenId}', { list: undefined }),
     { description: 'Locally available image bytes for a verified Android screen.' },
     async (uri, { screenId }) => {
+      if (!await authorize()) throw Error(denied());
       const screen = screenById.get(screenId)?.screen;
       const asset = screen && await imageContent(screen);
       if (!asset) throw Error('Verified image bytes are unavailable in this checkout. Use get_screen for provenance.');
       return { contents: [{ uri: uri.href, mimeType: asset.mimeType, blob: asset.data }] };
     });
 
-  server.registerTool('contribution_requirements', {
+  register('contribution_requirements', {
     description: 'Explain how to submit a new app or verified screen to the open-source catalog.',
     annotations: readOnly,
   }, async () => reply({
     workflow: 'Gather publisher facts and screenshot permissions, validate and stage a local draft, then open a reviewed GitHub pull request.',
     existingApp: 'Search for the existing app ID and submit screens without repeating app metadata.',
     newApp: ['App ID', 'Name', 'Brief original description', 'Category', 'Publisher URL', 'Design style', 'Publisher evidence for Material 3 Expressive'],
-    screenshot: ['Unframed PNG', 'Title', 'Source URL', 'Device or publisher UI test render', 'Credit and rights evidence', 'Optional version, device, theme, and element crops'],
+    screenshot: ['Unframed PNG', 'Title', 'Source URL', 'Device or publisher UI test render', 'Credit and rights evidence', 'Optional version, device, theme, screen tags, and element crops'],
     crop: 'Use normalized x, y, width, and height based on the full image. Annotate one visible element.',
     stagingEnabled: drafts, schema: z.toJSONSchema(submissionSchema, { io: 'input' }),
   }));
 
   if (drafts) {
+    register('open_contribution_form', {
+      description: 'Open a native IDE form to review and stage one app or screenshot contribution. Use the catalog app ID.',
+      inputSchema: { appId: id }, annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    }, async ({ appId }, context) => {
+      try {
+        const form = await contributionForm(server.server, appId, appById.has(appId), { signal: context.signal, relatedRequestId: context.requestId });
+        if (!form.submission) return reply(form);
+        if (!await authorize()) return errorReply(denied());
+        return reply(await stageSubmission(await prepareSubmission(form.submission, { workspace, apps: catalog }), { workspace }));
+      } catch (error) { return errorReply(error); }
+    });
     const inputSchema = { submission: submissionSchema };
-    server.registerTool('validate_submission', {
+    register('validate_submission', {
       description: 'Validate app metadata, rights references, crop bounds, and local PNGs without writing files.',
       inputSchema, annotations: readOnly,
     }, async ({ submission }) => {
@@ -198,7 +218,7 @@ export function createServer({ drafts = false, workspace = project, siteUrl = 'h
         return reply({ valid: true, id: prepared.draftId, appId: prepared.manifest.appId, screens: prepared.manifest.screens.length });
       } catch (error) { return errorReply(error); }
     });
-    server.registerTool('stage_submission', {
+    register('stage_submission', {
       description: 'Create a local draft containing reviewed-format manifests and PNGs. The draft does not make a commit or publish anything.',
       inputSchema, annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     }, async ({ submission }) => {

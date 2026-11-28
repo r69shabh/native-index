@@ -16,6 +16,8 @@ export type Capture = {
   description: string;
   theme?: 'Light' | 'Dark';
   source?: string;
+  publisherImage?: string;
+  tags?: readonly string[];
   capture?: { device: string; version?: string };
   imageKind?: ImageKind;
   origin?: 'publisher-render' | 'emulator' | 'device';
@@ -132,7 +134,7 @@ type RetrievedMedia = {
   description?: string;
   store?: string;
   package?: string;
-  screens: { id: string; title: string; width: number; height: number; file: string; source: string; capture?: Capture['capture']; origin?: string }[];
+  screens: { id: string; title: string; width: number; height: number; file: string; source: string; url?: string; capture?: Capture['capture']; origin?: string }[];
 };
 
 const mediaByApp: Record<string, RetrievedMedia | undefined> = indexedMedia;
@@ -141,6 +143,7 @@ const reviewedFlows: Record<string, readonly Flow[] | undefined> = curated.flows
 const reviewedCategories: Record<string, string | undefined> = curated.categories;
 const iconsByApp: Record<string, { file: string; source: string } | undefined> = indexedIcons;
 const mediaReviews = quality.screens as Record<string, { kind: ImageKind; theme?: Capture['theme']; frame?: Capture['frame']; regions?: Region[] } | undefined>;
+const reviewedDescriptions: Record<string, string | undefined> = quality.descriptions;
 const designReviews = quality.design as Record<string, { style: DesignStyle; source: string; note: string } | undefined>;
 
 const imported = indexedApps.map<CatalogApp>((entry) => {
@@ -172,6 +175,7 @@ const imported = indexedApps.map<CatalogApp>((entry) => {
       theme: imageKind === 'screen' ? quality?.theme ?? (review?.theme === 'Light' || review?.theme === 'Dark' ? review.theme : undefined) : undefined,
       elements: imageKind === 'screen' ? [...new Set([...(review?.elements ?? []), ...(regions ?? []).map((region) => region.element)])] : [],
       source: screen.source,
+      publisherImage: imageKind === 'screen' ? screen.url : undefined,
       capture: screen.capture,
       imageKind,
       origin,
@@ -184,7 +188,7 @@ const imported = indexedApps.map<CatalogApp>((entry) => {
   return {
     id: entry.id,
     name: entry.name,
-    description: media?.description ?? '',
+    description: reviewedDescriptions[entry.id] ?? media?.description ?? '',
     category,
     design,
     evidence,
@@ -204,7 +208,7 @@ const imported = indexedApps.map<CatalogApp>((entry) => {
   };
 });
 
-const contributed = contributions as unknown as { appId: string; app?: { name: string; description: string; source: string; category: string; design: DesignStyle; designEvidence?: string }; screens: { id: string; title: string; theme?: Capture['theme']; capture?: Capture['capture']; rights: Capture['rights']; origin: 'device' | 'publisher-render'; source: string; file: string; width: number; height: number; regions: Region[] }[] }[];
+const contributed = contributions as unknown as { appId: string; app?: { name: string; description: string; source: string; category: string; design: DesignStyle; designEvidence?: string }; screens: { id: string; title: string; theme?: Capture['theme']; capture?: Capture['capture']; tags?: string[]; rights: Capture['rights']; origin: 'device' | 'publisher-render'; source: string; file: string; width: number; height: number; regions: Region[] }[] }[];
 const byApp = new Map(imported.map((app) => [app.id, app]));
 for (const entry of contributed) {
   const existing = byApp.get(entry.appId);

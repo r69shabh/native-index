@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Check, ChevronLeft, ChevronRight, CloudSun, Command, Component, Grid2X2, Headphones, Images, Info, Layers3, ListChecks, Link2, Map as MapIcon, Route, Search, SlidersHorizontal, Smartphone, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, CloudSun, Command, Headphones, Info, ListChecks, Link2, Map as MapIcon, X } from 'lucide-react';
+import { Bookmark, Component, Grid2X2, Images, Layers3, Route, Search, SlidersHorizontal, Smartphone, Person, Folder, Git, Copy } from './Icons';
 import { Capture } from './Capture';
 import { Appearance } from './Appearance';
 import { Dropdown } from './Dropdown';
@@ -16,6 +17,15 @@ type View = (typeof tabs)[number]['id'] | 'saved';
 type Target = { type: 'screen' | 'flow'; id: string };
 type SaveKey = `screen:${string}` | `flow:${string}`;
 type Toast = { text: string; undo?: { key: SaveKey; value: boolean } };
+const collectionStorage = 'native-index-collections';
+type SavedCollection = { id: string; name: string; references: SaveKey[] };
+function readCollections(): SavedCollection[] {
+  try {
+    const data: unknown = JSON.parse(localStorage.getItem(collectionStorage) ?? '[]');
+    return Array.isArray(data) ? data.filter((item): item is SavedCollection =>
+      item && typeof item.id === 'string' && typeof item.name === 'string' && Array.isArray(item.references)) : [];
+  } catch { return []; }
+}
 const savedStorage = 'native-index-saved';
 const allScreens = catalog.flatMap((app) => app.screens.map((screen) => ({ app, screen })));
 const allFlows = catalog.flatMap((app) => app.flows.map((flow) => ({ app, flow })));
@@ -125,7 +135,7 @@ function AppCard({ app, open }: { app: CatalogApp; open: (target: Target) => voi
     <div className="app-summary">
       <AppMark icon={app.icon} src={app.iconUrl} />
       <div className="app-heading"><h1>{app.name}</h1>{app.sample && <span className="sample-label">Sample app</span>}</div>
-      <p>{app.description || app.category}</p>
+      {app.description && <p className="app-description">{app.description}</p>}
       <button className="evidence-trigger" aria-expanded={evidence} onClick={() => setEvidence(!evidence)}><span>{app.design}</span><Info size={15} /></button>
       {evidence && <p className="evidence-note">{app.evidence}{(app.designSource ?? app.catalogSources?.[0]) && <> <a href={app.designSource ?? app.catalogSources?.[0]} target="_blank" rel="noreferrer">Design source</a></>}</p>}
       {app.classifications && <div className="app-classifications" aria-label="Categories">{app.classifications.map((entry) => <a
@@ -135,7 +145,7 @@ function AppCard({ app, open }: { app: CatalogApp; open: (target: Target) => voi
       >{entry.subcategory || entry.category}</a>)}</div>}
       <div className="app-meta"><span><Smartphone /> {app.screens.length ? `${app.screens.length} app ${app.screens.length === 1 ? 'screen' : 'screens'}` : 'App screens pending'}</span>{app.flows.length > 0 && <span><Route /> {app.flows.length} {app.flows.length === 1 ? 'flow' : 'flows'}</span>}</div>
       <div className="app-actions">
-        {app.screens.length > 0 && <a className="secondary-button" href="#app-screens">Browse screens <ArrowRight /></a>}
+        {app.screens.length > 0 && <a className="secondary-button" href={appPath(app) + '#app-screens'}>Browse screens <ArrowRight /></a>}
         {app.flows[0] && <button className="primary-button" onClick={() => open(flowTarget(app.flows[0]))}>View flow <ArrowRight /></button>}
         {app.source && <a className="text-button" href={app.source} rel="noreferrer" target="_blank">App source <ArrowUpRight /></a>}
         {app.listing && app.listing !== app.source && <a className="text-button" href={app.listing} rel="noreferrer" target="_blank">Store listing <ArrowUpRight /></a>}
@@ -147,9 +157,8 @@ function AppCard({ app, open }: { app: CatalogApp; open: (target: Target) => voi
 
 function CatalogTile({ app }: { app: CatalogApp }) {
   const cover = app.screens[0];
-  const tone = app.icon ?? ['map', 'weather', 'audio', 'habits'][app.category.length % 4];
   return <a href={appPath(app)} className="catalog-tile" aria-label={`Open ${app.name}`}>
-    <div className={`catalog-cover catalog-cover--${tone}`} aria-hidden="true">
+    <div className="catalog-cover" aria-hidden="true">
       {cover ? <Capture screen={cover} /> : <AppMark icon={app.icon} src={app.iconUrl} />}
     </div>
     <div className="catalog-meta">
@@ -179,6 +188,41 @@ function FlowTile({ app, flow, open }: { app: CatalogApp; flow: Flow; open: (tar
 export function App() {
   const [params, setParams] = useState(readUrl);
   const [saved, setSaved] = useState(readSaved);
+  const [collections, setCollections] = useState(readCollections);
+  const [collectionName, setCollectionName] = useState('');
+  const activeCollection = collections.find((entry) => entry.id === params.get('collection'));
+  function writeCollections(next: SavedCollection[]) {
+    setCollections(next);
+    try { localStorage.setItem(collectionStorage, JSON.stringify(next)); } catch { /* Keep edits for this visit. */ }
+  }
+  function addCollection(name: string, reference?: SaveKey) {
+    const existing = collections.find((entry) => entry.name.toLowerCase() === name.toLowerCase());
+    const entry = existing ?? { id: crypto.randomUUID(), name, references: [] };
+    if (reference && !entry.references.includes(reference)) {
+      const updated = { ...entry, references: [...entry.references, reference] };
+      writeCollections(existing ? collections.map((item) => item.id === entry.id ? updated : item) : [...collections, updated]);
+      if (!saved.has(reference)) changeSave(reference, true);
+      setToast({ text: 'Added to ' + entry.name });
+    } else if (!existing) writeCollections([...collections, entry]);
+    return entry.id;
+  }
+  function collectionPicker(reference: SaveKey) {
+    return <details className="collection-picker"><summary><Folder size={18} /> Save to collection</summary>
+      <form onSubmit={(event) => {
+        event.preventDefault();
+        const name = new FormData(event.currentTarget).get('name')?.toString().trim();
+        if (name) { addCollection(name, reference); event.currentTarget.reset(); }
+      }}>
+        {collections.length > 0 && <select aria-label="Choose a collection" defaultValue="" onChange={(event) => {
+          const entry = collections.find((item) => item.id === event.target.value);
+          if (entry) addCollection(entry.name, reference);
+          event.target.value = '';
+        }}><option value="" disabled>Choose a collection</option>{collections.map((entry) => <option value={entry.id} key={entry.id}>{entry.name}</option>)}</select>}
+        <input name="name" aria-label="New collection name" placeholder="New collection name" maxLength={50} required />
+        <button className="secondary-button">Create and save</button>
+      </form>
+    </details>;
+  }
   const [toast, setToast] = useState<Toast>();
   const [draftFilters, setDraftFilters] = useState<typeof noFilters | null>(null);
   const filterPortal = useRef<HTMLDivElement>(null);
@@ -251,6 +295,32 @@ export function App() {
     }
   }
 
+  async function copyScreenImage(screen: Screen) {
+    if (screen.media.kind !== 'image' || !('ClipboardItem' in window)) {
+      setToast({ text: 'Image clipboard is unavailable' });
+      return;
+    }
+    const src = screen.media.src;
+    const png = async () => {
+      const response = await fetch(src);
+      if (!response.ok) throw Error('Image missing');
+      const image = await createImageBitmap(await response.blob());
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext('2d');
+        if (!context) throw Error('Could not copy image');
+        context.drawImage(image, 0, 0);
+        return await new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(Error('Could not copy image')), 'image/png'));
+      } finally { image.close(); }
+    };
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': png() })]);
+      setToast({ text: 'Screen copied' });
+    } catch { setToast({ text: 'Could not copy this screen' }); }
+  }
+
   const rawView = params.get('view');
   const view: View = rawView === 'saved' ? 'saved' : tabs.find((tab) => tab.id === rawView)?.id ?? 'apps';
   const query = params.get('q') ?? '';
@@ -269,11 +339,11 @@ export function App() {
   const filteredApps = catalog.filter((app) => appMatches(app) && (!theme && !element || app.screens.some(screenMatches)) &&
     matches(query, app.name, app.description, app.design, app.category, app.package ?? '', ...(app.tags ?? []),
       ...(app.classifications ?? []).flatMap(({ group, category, subcategory }) => [group, category, subcategory]),
-      ...app.screens.flatMap((screen) => screen.elements)));
+      ...app.screens.flatMap((screen) => [...screen.elements, ...(screen.tags ?? [])])));
   if (params.get('sort') === 'name') filteredApps.sort((first, second) =>
     Number(second.screens.length > 0) - Number(first.screens.length > 0) || first.name.localeCompare(second.name));
   const filteredScreens = allScreens.filter(({ app, screen }) => appMatches(app) && screenMatches(screen) &&
-    matches(query, app.name, screen.title, screen.description, ...screen.elements));
+    matches(query, app.name, screen.title, screen.description, ...screen.elements, ...(screen.tags ?? [])));
   const filteredFlows = allFlows.filter(({ app, flow }) => {
     const screens = app.screens.filter((screen) => flow.steps.some((step) => step.screenId === screen.id));
     return appMatches(app) && (!theme && !element || screens.some(screenMatches)) &&
@@ -286,8 +356,8 @@ export function App() {
       : []),
   })).filter((group) => group.examples.length) : [];
   const visibleSavedScreens = [...screensById.values()].filter(({ app, screen }) =>
-    (screen.imageKind === 'screen' || app.sample) && saved.has(`screen:${screen.id}`) && matches(query, app.name, screen.title, ...screen.elements));
-  const visibleSavedFlows = [...flowsById.values()].filter(({ app, flow }) => saved.has(`flow:${flow.id}`) && matches(query, app.name, flow.title));
+    (screen.imageKind === 'screen' || app.sample) && saved.has(`screen:${screen.id}`) && (!activeCollection || activeCollection.references.includes(`screen:${screen.id}`)) && matches(query, app.name, screen.title, ...screen.elements, ...(screen.tags ?? [])));
+  const visibleSavedFlows = [...flowsById.values()].filter(({ app, flow }) => saved.has(`flow:${flow.id}`) && (!activeCollection || activeCollection.references.includes(`flow:${flow.id}`)) && matches(query, app.name, flow.title));
   const count = { apps: filteredApps.length, screens: filteredScreens.length, flows: filteredFlows.length, elements: groups.length, saved: visibleSavedScreens.length + visibleSavedFlows.length }[view];
   const countLabel = { apps: 'app', screens: 'screen', flows: 'flow', elements: 'UI element', saved: 'reference' }[view];
   const appRoute = location.pathname.startsWith('/apps/');
@@ -295,9 +365,13 @@ export function App() {
   const page = Math.min(Math.max(1, Number.parseInt(params.get('page') ?? '1', 10) || 1), pages);
   const showPage = <T,>(items: readonly T[]) => items.slice((page - 1) * pageSize, page * pageSize);
   const appDetail = referencePages.find((app) => appRoute ? appPath(app) === location.pathname.replace(/\/$/, '') : app.id === params.get('app'));
+  const section = params.get('section');
+  const appSection = section === 'flows' && appDetail?.flows.length ? 'flows'
+    : section === 'gallery' && appDetail?.gallery?.length ? 'gallery' : 'screens';
   const pageLabel = appDetail?.name ?? (appRoute ? 'App not found' : view === 'saved' ? 'Saved references' : 'Explore Android design');
   useEffect(() => { document.title = `${pageLabel} — Native Index`; }, [pageLabel]);
   const screenDetail = screensById.get(params.get('screen') ?? '');
+  const screenLabels = [...new Set([...(screenDetail?.screen.elements ?? []), ...(screenDetail?.screen.tags ?? [])])];
   const isGalleryImage = screenDetail?.screen.imageKind === 'promo' || screenDetail?.screen.imageKind === 'unreviewed';
   const focusedRegion = screenDetail?.screen.regions?.find((region) => region.element === params.get('focus'));
   const flowDetail = flowsById.get(params.get('flow') ?? '');
@@ -339,26 +413,30 @@ export function App() {
         <a href="/explore" className="saved-button" aria-current={!appDetail && !appRoute && view !== 'saved' ? 'page' : undefined}>Explore</a>
         <a href="/explore?view=saved" className="saved-button" aria-current={view === 'saved' ? 'page' : undefined}><Bookmark size={18} /><span>Saved</span>{saved.size > 0 && <span className="saved-count">{saved.size}</span>}</a>
       </nav>
-      <Appearance />
+      <div className="topbar-tools"><Appearance /><a className="icon-button settings-link" href="/settings" aria-label="Account settings"><Person size={23} /></a></div>
     </div></header>
 
     {appDetail ? <main id="catalog" className="shell app-page">
       <a className="text-button library-back" href="/explore"><ArrowLeft /> Explore apps</a>
       <AppCard app={appDetail} open={open} />
-      <section className="app-page-section" id="app-screens"><div className="catalog-heading"><h2>Screens</h2><span>{appDetail.screens.length}</span></div>
-        {appDetail.screens.length ? <div className="screen-grid">{appDetail.screens.map((screen) => <ScreenTile key={screen.id} app={appDetail} screen={screen} open={open} />)}</div> : <div className="media-notice"><Info size={19} /><div><strong>App screens pending</strong><p>{appDetail.gallery?.length ? 'The source gallery below contains store or unreviewed images.' : 'No verified in-app captures are available yet.'}</p></div></div>}
-      </section>
-      {appDetail.flows.length > 0 && <section className="app-page-section"><div className="catalog-heading"><h2>Flows</h2><span>{appDetail.flows.length}</span></div>
+      <nav className="view-nav app-view-switch" aria-label="App references">
+        <button aria-current={appSection === 'screens' ? 'page' : undefined} onClick={() => update({ section: undefined })}><Images size={19} /> Screens</button>
+        {appDetail.flows.length > 0 && <button aria-current={appSection === 'flows' ? 'page' : undefined} onClick={() => update({ section: 'flows' })}><Route size={19} /> Flows</button>}
+        {Boolean(appDetail.gallery?.length) && <button aria-current={appSection === 'gallery' ? 'page' : undefined} onClick={() => update({ section: 'gallery' })}><Folder size={19} /> Source gallery</button>}
+      </nav>
+      {appSection === 'screens' && <section className="app-page-section" id="app-screens"><div className="catalog-heading"><h2>Screens</h2><span>{appDetail.screens.length}</span></div>
+        {appDetail.screens.length ? <div className="screen-grid">{appDetail.screens.map((screen) => <ScreenTile key={screen.id} app={appDetail} screen={screen} open={open} />)}</div> : <div className="media-notice"><Info size={19} /><div><strong>App screens pending</strong>{Boolean(appDetail.gallery?.length) && <p>Publisher images are in Source gallery.</p>}</div></div>}
+      </section>}
+      {appSection === 'flows' && appDetail.flows.length > 0 && <section className="app-page-section"><div className="catalog-heading"><h2>Flows</h2><span>{appDetail.flows.length}</span></div>
         <div className="flow-grid">{appDetail.flows.map((flow) => <FlowTile key={flow.id} app={appDetail} flow={flow} open={open} />)}</div>
       </section>}
-      {Boolean(appDetail.gallery?.length) && <section className="app-page-section">
+      {appSection === 'gallery' && Boolean(appDetail.gallery?.length) && <section className="app-page-section">
         <div className="catalog-heading"><h2>Source gallery</h2><span>{appDetail.gallery?.length}</span></div>
-        <p>Publisher previews and images awaiting review.</p>
         <div className="screen-grid source-gallery">{appDetail.gallery?.map((screen) => <ScreenTile key={screen.id} app={appDetail} screen={screen} open={open} />)}</div>
       </section>}
     </main> : appRoute ? <main id="catalog" className="shell"><section className="empty-state"><Search /><h1>App not found</h1><p>This app could not be found in the library.</p><a className="primary-button" href="/explore">Explore apps</a></section></main> : <main id="catalog" className="shell">
       <div className="page-heading">
-        <div><h1>{view === 'saved' ? 'Saved references' : 'Explore Android design'}</h1><p>{view === 'saved' ? 'Screens and flows you’ve saved in this browser.' : 'Browse apps, find a pattern, or follow a flow from start to finish.'}</p></div>
+        <div><h1>{view === 'saved' ? 'Saved references' : 'Explore Android design'}</h1></div>
         {view !== 'saved' && <span className="platform"><Smartphone size={16} /> Android</span>}
       </div>
 
@@ -379,6 +457,17 @@ export function App() {
         </div>
       </>}
 
+      {view === 'saved' && <div className="collection-toolbar">
+        <label><Folder size={19} /><select aria-label="Saved collection" value={activeCollection?.id ?? ''} onChange={(event) => update({ collection: event.target.value })}>
+          <option value="">All saved</option>{collections.map((entry) => <option key={entry.id} value={entry.id}>{entry.name}</option>)}
+        </select></label>
+        <form onSubmit={(event) => {
+          event.preventDefault();
+          const name = collectionName.trim();
+          if (name) { update({ collection: addCollection(name) }); setCollectionName(''); }
+        }}><input aria-label="Collection name" placeholder="New collection" maxLength={50} value={collectionName} onChange={(event) => setCollectionName(event.target.value)} required />
+          <button className="secondary-button">Create</button></form>
+      </div>}
       <div id="catalog-results">
       {count === 0 ? <section className="empty-state">
         {view === 'saved' && !query ? <Bookmark /> : <Search />}
@@ -440,8 +529,11 @@ export function App() {
         {screenDetail.screen.origin === 'publisher-render' && <p>Publisher UI test render with sample content.</p>}
         {screenDetail.screen.rights && <p>Image credit: <a href={screenDetail.screen.rights.evidence} target="_blank" rel="noreferrer">{screenDetail.screen.rights.credit}</a></p>}
         {screenDetail.screen.description && <p>{screenDetail.screen.description}</p>}
-        {screenDetail.screen.elements.length > 0 && <div className="element-tags">{screenDetail.screen.elements.map((label) => <span key={label}>{label}</span>)}</div>}
-        <div className="detail-actions">{!isGalleryImage && saveButton(`screen:${screenDetail.screen.id}`)}<button className="secondary-button" onClick={copyLink}><Link2 /> Copy link</button>{screenDetail.screen.source && <a className="text-button" href={screenDetail.screen.source} target="_blank" rel="noreferrer">Image source <ArrowUpRight /></a>}</div>
+        {screenLabels.length > 0 && <div className="element-tags">{screenLabels.map((label) => <span key={label}>{label}</span>)}</div>}
+        <div className="detail-actions">{!isGalleryImage && saveButton(`screen:${screenDetail.screen.id}`)}<button className="icon-button" aria-label="Copy link" title="Copy link" onClick={copyLink}><Link2 size={18} /></button>
+          {!isGalleryImage && screenDetail.screen.media.kind === 'image' && <button className="icon-button" aria-label="Copy screenshot" title="Copy screenshot" onClick={() => void copyScreenImage(screenDetail.screen)}><Copy size={18} /></button>}
+          {screenDetail.screen.source && <a className="text-button" href={screenDetail.screen.source} target="_blank" rel="noreferrer"><Git size={17} />{screenDetail.screen.source.startsWith('https://github.com/') ? 'Source repository' : 'Screenshot source'} <ArrowUpRight /></a>}</div>
+        {!isGalleryImage && collectionPicker(`screen:${screenDetail.screen.id}`)}
         {relatedFlows.length > 0 && <><h3>Appears in</h3>{relatedFlows.map((flow) => <button className="related-flow" key={flow.id} onClick={() => open(flowTarget(flow), flow.steps.findIndex((step) => step.screenId === screenDetail.screen.id))}><Route />{flow.title}<ChevronRight /></button>)}</>}
       </div>}
       {flowDetail && <div className="detail-body flow-body">
@@ -460,6 +552,7 @@ export function App() {
             <div className="detail-actions">{saveButton(`flow:${flowDetail.flow.id}`)}<button className="secondary-button" onClick={copyLink}><Link2 /> Copy link</button></div>
           </div>
         </div>
+        {collectionPicker(`flow:${flowDetail.flow.id}`)}
       </div>}
       {toastContent()}
     </Modal>}

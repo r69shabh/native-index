@@ -28,6 +28,8 @@ test('catalog keeps unresolved source media out of verified screens and walkthro
   assert(get('boxlore').screens.length >= 6);
   assert(get('algidy').screens.length >= 2);
   assert(get('algidy').screens.every(({ capture }) => capture?.version));
+  assert(get('airsync').screens.length >= 5 && get('airsync').screens.every(({ capture }) => capture?.device));
+  assert(get('1money').screens.every(({ source }) => new URL(source).hostname !== 'play.google.com'));
   assert(get('ilay-for-reddit').screens.every(({ frame }) => frame === 'rounded-device'));
 });
 

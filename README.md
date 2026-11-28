@@ -11,7 +11,7 @@ Use Node.js 22.18 or newer. The landing page is at `/`, the catalog is at `/expl
 
 ## Catalog
 
-The [Material You app list](https://github.com/nyas1/Material-You-app-list) supplies the app entries. [Catalog coverage](docs/catalog-coverage.md) tracks screenshot availability and source issues. The media manifests retain publisher references. A clean checkout includes approved contributed images. The existing development checkout can also contain imported media under `public/catalog/` and `public/catalog-icons/`. See [third-party material](THIRD_PARTY.md) for distribution details. With Pillow installed, `python3 scripts/restore_catalog_screens.py boxlore ilay-for-reddit` can restore matching publisher images for the selected apps. Device captures without a publisher download require an existing media copy or a fresh capture.
+The [Material You app list](https://github.com/nyas1/Material-You-app-list) supplies the app entries. [Catalog coverage](docs/catalog-coverage.md) tracks screenshot availability and source issues. The media manifests retain publisher references. A clean checkout includes approved contributed images. The existing development checkout can also contain imported media under `public/catalog/` and `public/catalog-icons/`. See [third-party material](THIRD_PARTY.md) for distribution details. With Pillow installed, `python3 scripts/restore_catalog_screens.py boxlore ilay-for-reddit` can restore matching publisher images for the selected apps. Run `python3 scripts/collect_catalog_icons.py --restore` to restore missing logos from their publisher URLs. Device captures without a publisher download require an existing media copy or a fresh capture.
 
 - `src/data/material-apps.json` contains source classifications and app links.
 - `src/data/material-media.json` tracks screenshot provenance, file paths, and recognized store listings.
@@ -24,4 +24,12 @@ Run `npm run contribution:check`, `npm test`, and `npm run build`. In a checkout
 
 ## MCP and contributions
 
-Connect a client using the [MCP setup](docs/mcp.md). Use the [contribution skill](skills/native-index-contribute/SKILL.md) to prepare new apps and screenshots, and see [Contributing](CONTRIBUTING.md) for the review workflow.
+Connect a client using the [MCP setup](docs/mcp.md). Use the [design reference skill](skills/native-index-design/SKILL.md) to inform your Android interface with app screens and component examples. Use the [contribution skill](skills/native-index-contribute/SKILL.md) to prepare new apps and screenshots, and see [Contributing](CONTRIBUTING.md) for the review workflow.
+
+## Accounts and support
+
+[Free-plan setup](docs/setup.md) covers GitHub and email sign-in, MCP access, public email delivery, and the Buy Me a Coffee link.
+
+## Catalog credits
+
+The directory was seeded from [nyas1’s Material You app list](https://github.com/nyas1/Material-You-app-list). Screen details credit the app publisher and link to the source for each image. Featured source repositories include [Ilay for Reddit](https://github.com/bennybar/LuliReddit), [Metrolist](https://github.com/mostafaalagamy/Metrolist), [Algidy](https://github.com/NhuHuy-79/Algidy), [AirSync](https://github.com/sameerasw/airsync-android), and [Boxlore](https://github.com/boxcreate/boxlore). See [third-party material](THIRD_PARTY.md) for asset and font attribution.
