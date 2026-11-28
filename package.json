@@ -1,0 +1,31 @@
+{
+  "name": "native-index",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "mcp": "node mcp/stdio.mjs",
+    "mcp:http": "node mcp/http.mjs",
+    "test": "node --test",
+    "contribution:compile": "node scripts/compile-contributions.mjs",
+    "contribution:check": "node scripts/compile-contributions.mjs --check"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/roboto-flex": "^5.2.8",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  }
+}

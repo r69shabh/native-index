@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const appearance = localStorage.getItem('native-index-appearance');
+        if (appearance === 'light' || appearance === 'dark') document.documentElement.dataset.theme = appearance;
+      } catch {}
+    </script>
+    <meta name="description" content="Browse Android apps, screens, flows, and UI elements in the Native Index design library." />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <title>Native Index — Android design library</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,528 @@
+{
+  "screens": {
+    "boxlore-555d73c8a0e6f118": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Card",
+          "x": 0.045,
+          "y": 0.07,
+          "width": 0.835,
+          "height": 0.46
+        },
+        {
+          "element": "Navigation bar",
+          "x": 0.045,
+          "y": 0.915,
+          "width": 0.805,
+          "height": 0.076
+        }
+      ]
+    },
+    "boxlore-0c7ee83905c12eca": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Search bar",
+          "x": 0.042,
+          "y": 0.018,
+          "width": 0.913,
+          "height": 0.068
+        },
+        {
+          "element": "Filter chip",
+          "x": 0.05,
+          "y": 0.087,
+          "width": 0.88,
+          "height": 0.06
+        },
+        {
+          "element": "Segmented control",
+          "x": 0.15,
+          "y": 0.853,
+          "width": 0.71,
+          "height": 0.062
+        }
+      ]
+    },
+    "boxlore-530d094ff138a921": {
+      "kind": "screen",
+      "theme": "Dark",
+      "regions": [
+        {
+          "element": "Playback controls",
+          "x": 0.05,
+          "y": 0.56,
+          "width": 0.9,
+          "height": 0.124
+        },
+        {
+          "element": "Slider",
+          "x": 0.057,
+          "y": 0.478,
+          "width": 0.885,
+          "height": 0.077
+        }
+      ]
+    },
+    "boxlore-02cc413de7593a73": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Card",
+          "x": 0.045,
+          "y": 0.171,
+          "width": 0.91,
+          "height": 0.13
+        },
+        {
+          "element": "Navigation bar",
+          "x": 0.041,
+          "y": 0.914,
+          "width": 0.931,
+          "height": 0.075
+        }
+      ]
+    },
+    "boxlore-8ed86709de8a312f": {
+      "kind": "screen",
+      "theme": "Dark",
+      "regions": [
+        {
+          "element": "Button group",
+          "x": 0.038,
+          "y": 0.493,
+          "width": 0.912,
+          "height": 0.087
+        }
+      ]
+    },
+    "boxlore-be8d43297a70154b": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Selection tile",
+          "x": 0.046,
+          "y": 0.415,
+          "width": 0.427,
+          "height": 0.111
+        }
+      ]
+    },
+    "boxlore-18c6896cccdd2f53": {
+      "kind": "promo"
+    },
+    "boxlore-9085fb0046b41e88": {
+      "kind": "promo"
+    },
+    "boxlore-8f0129dcb240d014": {
+      "kind": "promo"
+    },
+    "boxlore-52cc5e95fe95b1f6": {
+      "kind": "promo"
+    },
+    "boxlore-dcfb61c67089a964": {
+      "kind": "promo"
+    },
+    "algidy-4dd2f94233f844e7": {
+      "kind": "promo"
+    },
+    "algidy-f102250777c6593b": {
+      "kind": "promo"
+    },
+    "algidy-7e99d3cf51ab8549": {
+      "kind": "promo"
+    },
+    "algidy-9159ad6d0203bc0f": {
+      "kind": "promo"
+    },
+    "blockit-4411bbc8f535a36b": {
+      "kind": "promo"
+    },
+    "blockit-f8aeff912bd922b1": {
+      "kind": "promo"
+    },
+    "blockit-391e31816385efcb": {
+      "kind": "promo"
+    },
+    "blockit-d297b26b5226bb78": {
+      "kind": "promo"
+    },
+    "blockit-bc5d48b0331f7614": {
+      "kind": "promo"
+    },
+    "photon-gallery-61d2d8512f92924a": {
+      "kind": "promo"
+    },
+    "photon-gallery-f968f51bd3731987": {
+      "kind": "promo"
+    },
+    "photon-gallery-3348e5b1b20268ba": {
+      "kind": "promo"
+    },
+    "photon-gallery-e6ee56d51c75f6ea": {
+      "kind": "promo"
+    },
+    "photon-gallery-116dd3b0d0ee80e7": {
+      "kind": "promo"
+    },
+    "google-keep-9ce609133fbaced2": {
+      "kind": "promo"
+    },
+    "google-keep-00e428da6383bab5": {
+      "kind": "promo"
+    },
+    "google-keep-d5cc4d14e77ca151": {
+      "kind": "promo"
+    },
+    "google-keep-246e94c4e1924cfc": {
+      "kind": "promo"
+    },
+    "google-keep-b19cd590164c5dc3": {
+      "kind": "promo"
+    },
+    "ilay-for-reddit-5666eeb148ce9aa1": {
+      "kind": "screen",
+      "frame": "rounded-device",
+      "regions": [
+        {
+          "element": "Search bar",
+          "x": 0.029,
+          "y": 0.063,
+          "width": 0.61,
+          "height": 0.056
+        },
+        {
+          "element": "Floating toolbar",
+          "x": 0.043,
+          "y": 0.885,
+          "width": 0.916,
+          "height": 0.08
+        },
+        {
+          "element": "Filter chip",
+          "x": 0.029,
+          "y": 0.175,
+          "width": 0.323,
+          "height": 0.048
+        },
+        {
+          "element": "Card",
+          "x": 0.024,
+          "y": 0.268,
+          "width": 0.941,
+          "height": 0.397
+        }
+      ]
+    },
+    "ilay-for-reddit-9481ad547c4738dc": {
+      "kind": "screen",
+      "frame": "rounded-device",
+      "regions": [
+        {
+          "element": "Top app bar",
+          "x": 0.03,
+          "y": 0.047,
+          "width": 0.94,
+          "height": 0.06
+        }
+      ]
+    },
+    "ilay-for-reddit-db66b13758a462ca": {
+      "kind": "screen",
+      "frame": "rounded-device",
+      "regions": [
+        {
+          "element": "Comment thread",
+          "x": 0.03,
+          "y": 0.19,
+          "width": 0.938,
+          "height": 0.435
+        }
+      ]
+    },
+    "ilay-for-reddit-dc2e86a72740369d": {
+      "kind": "screen",
+      "frame": "rounded-device"
+    },
+    "ilay-for-reddit-dbc06e31c88f2d92": {
+      "kind": "screen",
+      "frame": "rounded-device"
+    },
+    "fern-2a54795ed8056bbb": {
+      "kind": "screen"
+    },
+    "fern-3770769a18f0bb03": {
+      "kind": "screen",
+      "regions": [
+        {
+          "element": "Progress indicator",
+          "x": 0.045,
+          "y": 0.18,
+          "width": 0.438,
+          "height": 0.234
+        },
+        {
+          "element": "Navigation bar",
+          "x": 0.049,
+          "y": 0.91,
+          "width": 0.901,
+          "height": 0.077
+        }
+      ]
+    },
+    "fern-2099e489df827b95": {
+      "kind": "screen"
+    },
+    "facedown-9e1d812872a7e9f1": {
+      "kind": "screen",
+      "regions": [
+        {
+          "element": "Progress indicator",
+          "x": 0.19,
+          "y": 0.135,
+          "width": 0.62,
+          "height": 0.302
+        },
+        {
+          "element": "Button group",
+          "x": 0.08,
+          "y": 0.537,
+          "width": 0.84,
+          "height": 0.165
+        }
+      ]
+    },
+    "facedown-272cc968651d1fe9": {
+      "kind": "screen"
+    },
+    "facedown-035eb3b1a972d4cf": {
+      "kind": "screen"
+    },
+    "pixelplayer-c053476a6f974f6a": {
+      "kind": "screen"
+    },
+    "pixelplayer-c4cd404a6bf1fef7": {
+      "kind": "screen",
+      "regions": [
+        {
+          "element": "Slider",
+          "x": 0.079,
+          "y": 0.62,
+          "width": 0.845,
+          "height": 0.068
+        },
+        {
+          "element": "Playback controls",
+          "x": 0.07,
+          "y": 0.711,
+          "width": 0.862,
+          "height": 0.147
+        }
+      ]
+    },
+    "pixelplayer-89580798cd062b4e": {
+      "kind": "screen"
+    },
+    "trainable-fa6b282e1a85bf56": {
+      "kind": "screen"
+    },
+    "trainable-6a8ac1b748bb23e8": {
+      "kind": "screen",
+      "regions": [
+        {
+          "element": "Segmented control",
+          "x": 0.065,
+          "y": 0.184,
+          "width": 0.879,
+          "height": 0.067
+        },
+        {
+          "element": "Calendar strip",
+          "x": 0.041,
+          "y": 0.27,
+          "width": 0.921,
+          "height": 0.119
+        }
+      ]
+    },
+    "trainable-60e6f13b4768f3c6": {
+      "kind": "screen"
+    },
+    "cofi-9acf9b08290bb868": {
+      "kind": "screen",
+      "regions": [
+        {
+          "element": "Segmented list",
+          "x": 0.04,
+          "y": 0.287,
+          "width": 0.919,
+          "height": 0.321
+        },
+        {
+          "element": "Floating action button",
+          "x": 0.467,
+          "y": 0.856,
+          "width": 0.483,
+          "height": 0.111
+        }
+      ]
+    },
+    "cofi-f85c2d8fa39991e9": {
+      "kind": "screen"
+    },
+    "cofi-0054f3b8f7a0a3ce": {
+      "kind": "screen"
+    },
+    "lastchat-d3790b1875a88c44": {
+      "kind": "screen"
+    },
+    "lastchat-c23358a9324d5aef": {
+      "kind": "screen"
+    },
+    "lastchat-4d7e86af93b9d274": {
+      "kind": "screen",
+      "regions": [
+        {
+          "element": "Search bar",
+          "x": 0.048,
+          "y": 0.19,
+          "width": 0.909,
+          "height": 0.068
+        },
+        {
+          "element": "Segmented list",
+          "x": 0.029,
+          "y": 0.278,
+          "width": 0.941,
+          "height": 0.359
+        }
+      ]
+    },
+    "archivetune-6b607780108d7027": {
+      "kind": "screen",
+      "regions": [
+        {
+          "element": "Mini player",
+          "x": 0.042,
+          "y": 0.785,
+          "width": 0.916,
+          "height": 0.105
+        }
+      ]
+    },
+    "archivetune-fb80d8c53a6a13f1": {
+      "kind": "screen"
+    },
+    "archivetune-93fc58faa9113929": {
+      "kind": "screen"
+    },
+    "algidy-b2ac75cb9bd9b76f": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Floating toolbar",
+          "x": 0.16,
+          "y": 0.87,
+          "width": 0.68,
+          "height": 0.092
+        },
+        {
+          "element": "Floating action button",
+          "x": 0.75,
+          "y": 0.746,
+          "width": 0.23,
+          "height": 0.112
+        },
+        {
+          "element": "Tabs",
+          "x": 0.025,
+          "y": 0.224,
+          "width": 0.962,
+          "height": 0.06
+        },
+        {
+          "element": "Empty state",
+          "x": 0.245,
+          "y": 0.576,
+          "width": 0.515,
+          "height": 0.114
+        }
+      ]
+    },
+    "algidy-d6b0a132944251dc": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Card",
+          "x": 0.035,
+          "y": 0.23,
+          "width": 0.93,
+          "height": 0.131
+        },
+        {
+          "element": "Bottom sheet",
+          "x": 0.02,
+          "y": 0.067,
+          "width": 0.96,
+          "height": 0.72
+        }
+      ]
+    },
+    "algidy-ba1658febe6f45af": {
+      "kind": "screen",
+      "theme": "Light",
+      "regions": [
+        {
+          "element": "Bottom sheet",
+          "x": 0.01,
+          "y": 0.27,
+          "width": 0.98,
+          "height": 0.7
+        },
+        {
+          "element": "Filter chip",
+          "x": 0.067,
+          "y": 0.775,
+          "width": 0.176,
+          "height": 0.052
+        },
+        {
+          "element": "Button group",
+          "x": 0.061,
+          "y": 0.774,
+          "width": 0.752,
+          "height": 0.059
+        }
+      ]
+    }
+  },
+  "design": {
+    "ilay-for-reddit": {
+      "style": "Material 3 Expressive",
+      "source": "https://github.com/bennybar/LuliReddit#readme",
+      "note": "The app’s README documents Jetpack Compose with Material 3 Expressive."
+    },
+    "algidy": {
+      "style": "Material 3 Expressive",
+      "source": "https://github.com/NhuHuy-79/Algidy#-tech-stack",
+      "note": "The maintainer lists Material 3 Expressive as the app UI design system."
+    },
+    "metrolist": {
+      "style": "Material 3 Expressive",
+      "source": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.0.0",
+      "note": "The v14.0.0 release documents the Material 3 Expressive redesign."
+    },
+    "boxlore": {
+      "style": "Material 3",
+      "source": "https://github.com/boxcreate/boxlore#readme",
+      "note": "The publisher documents Material 3 as one of the app’s selectable appearance styles."
+    }
+  }
+}

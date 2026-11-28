@@ -1,0 +1,582 @@
+{
+  "screens": {
+    "ilay-for-reddit": {
+      "ilay-for-reddit-5666eeb148ce9aa1": {
+        "title": "For You feed",
+        "theme": "Light",
+        "elements": [
+          "Search bar",
+          "Floating toolbar",
+          "Feed"
+        ]
+      },
+      "ilay-for-reddit-9481ad547c4738dc": {
+        "title": "Post detail",
+        "theme": "Light",
+        "elements": [
+          "Top app bar",
+          "Media viewer",
+          "Button"
+        ]
+      },
+      "ilay-for-reddit-db66b13758a462ca": {
+        "title": "Post comments",
+        "theme": "Light",
+        "elements": [
+          "Comment thread",
+          "Text field",
+          "Button"
+        ]
+      }
+    },
+    "archivetune": {
+      "archivetune-6b607780108d7027": {
+        "title": "Browse music",
+        "theme": "Dark",
+        "elements": [
+          "Card",
+          "Navigation bar",
+          "Mini player"
+        ]
+      },
+      "archivetune-fb80d8c53a6a13f1": {
+        "title": "Live lyrics",
+        "theme": "Dark",
+        "elements": [
+          "Slider",
+          "Playback controls"
+        ]
+      },
+      "archivetune-93fc58faa9113929": {
+        "title": "Music search",
+        "theme": "Dark",
+        "elements": [
+          "Search bar",
+          "Segmented list",
+          "Navigation bar"
+        ]
+      }
+    },
+    "boxlore": {
+      "boxlore-18c6896cccdd2f53": {
+        "title": "Lore episode",
+        "theme": "Light",
+        "elements": [
+          "Card",
+          "Playback controls"
+        ]
+      },
+      "boxlore-9085fb0046b41e88": {
+        "title": "Explore shows",
+        "theme": "Light",
+        "elements": [
+          "Search bar",
+          "Card",
+          "Floating toolbar"
+        ]
+      },
+      "boxlore-8f0129dcb240d014": {
+        "title": "Onboarding introduction",
+        "theme": "Light",
+        "elements": [
+          "Onboarding",
+          "Button"
+        ]
+      }
+    },
+    "fern": {
+      "fern-2a54795ed8056bbb": {
+        "title": "System overview",
+        "theme": "Dark",
+        "elements": [
+          "Progress indicator",
+          "Card",
+          "Navigation bar"
+        ]
+      },
+      "fern-3770769a18f0bb03": {
+        "title": "System overview",
+        "theme": "Light",
+        "elements": [
+          "Progress indicator",
+          "Card",
+          "Navigation bar"
+        ]
+      },
+      "fern-2099e489df827b95": {
+        "title": "Hardware and system",
+        "theme": "Light",
+        "elements": [
+          "Card",
+          "Navigation bar"
+        ]
+      }
+    },
+    "photon-gallery": {
+      "photon-gallery-61d2d8512f92924a": {
+        "title": "Photo library",
+        "theme": "Light",
+        "elements": [
+          "Media grid",
+          "Floating toolbar"
+        ]
+      },
+      "photon-gallery-f968f51bd3731987": {
+        "title": "Smart search",
+        "theme": "Light",
+        "elements": [
+          "Search bar",
+          "Media grid",
+          "Floating toolbar"
+        ]
+      },
+      "photon-gallery-3348e5b1b20268ba": {
+        "title": "Cloud backup",
+        "theme": "Light",
+        "elements": [
+          "Card",
+          "Progress indicator"
+        ]
+      }
+    },
+    "trainable": {
+      "trainable-fa6b282e1a85bf56": {
+        "title": "Workout dashboard",
+        "theme": "Dark",
+        "elements": [
+          "Progress indicator",
+          "Card",
+          "Navigation bar"
+        ]
+      },
+      "trainable-6a8ac1b748bb23e8": {
+        "title": "Training routines",
+        "theme": "Dark",
+        "elements": [
+          "Segmented control",
+          "Calendar strip",
+          "Floating action button"
+        ]
+      },
+      "trainable-60e6f13b4768f3c6": {
+        "title": "Pull workout details",
+        "theme": "Dark",
+        "elements": [
+          "Top app bar",
+          "Segmented list",
+          "Button"
+        ]
+      }
+    },
+    "cofi": {
+      "cofi-9acf9b08290bb868": {
+        "title": "Recipe list",
+        "theme": "Light",
+        "elements": [
+          "Top app bar",
+          "Segmented list",
+          "Floating action button"
+        ]
+      },
+      "cofi-f85c2d8fa39991e9": {
+        "title": "Recipe list",
+        "theme": "Dark",
+        "elements": [
+          "Top app bar",
+          "Segmented list",
+          "Floating action button"
+        ]
+      },
+      "cofi-0054f3b8f7a0a3ce": {
+        "title": "Brew timer",
+        "theme": "Light",
+        "elements": [
+          "Progress indicator",
+          "Segmented list",
+          "Playback controls"
+        ]
+      }
+    },
+    "facedown": {
+      "facedown-9e1d812872a7e9f1": {
+        "title": "Focus timer",
+        "theme": "Light",
+        "elements": [
+          "Progress indicator",
+          "Button group",
+          "Navigation bar"
+        ]
+      },
+      "facedown-272cc968651d1fe9": {
+        "title": "Session statistics",
+        "theme": "Light",
+        "elements": [
+          "Card",
+          "Chart",
+          "Navigation bar"
+        ]
+      },
+      "facedown-035eb3b1a972d4cf": {
+        "title": "Settings",
+        "theme": "Light",
+        "elements": [
+          "Segmented list",
+          "Navigation bar"
+        ]
+      }
+    },
+    "lastchat": {
+      "lastchat-d3790b1875a88c44": {
+        "title": "Activity statistics",
+        "theme": "Dark",
+        "elements": [
+          "Calendar grid",
+          "Card"
+        ]
+      },
+      "lastchat-c23358a9324d5aef": {
+        "title": "Chat conversation",
+        "theme": "Dark",
+        "elements": [
+          "Chat message",
+          "Top app bar"
+        ]
+      },
+      "lastchat-4d7e86af93b9d274": {
+        "title": "Model providers",
+        "theme": "Dark",
+        "elements": [
+          "Search bar",
+          "Segmented list"
+        ]
+      }
+    },
+    "google-keep": {
+      "google-keep-9ce609133fbaced2": {
+        "title": "Notes grid",
+        "theme": "Light",
+        "elements": [
+          "Card",
+          "Search bar",
+          "Media grid"
+        ]
+      },
+      "google-keep-00e428da6383bab5": {
+        "title": "Checklist editor",
+        "theme": "Light",
+        "elements": [
+          "Checkbox",
+          "Top app bar"
+        ]
+      },
+      "google-keep-d5cc4d14e77ca151": {
+        "title": "Shared checklist",
+        "theme": "Dark",
+        "elements": [
+          "Checkbox",
+          "Top app bar"
+        ]
+      }
+    },
+    "pixelplayer": {
+      "pixelplayer-c053476a6f974f6a": {
+        "title": "Your Mix",
+        "theme": "Dark",
+        "elements": [
+          "Card",
+          "Mini player",
+          "Navigation bar"
+        ]
+      },
+      "pixelplayer-c4cd404a6bf1fef7": {
+        "title": "Now playing",
+        "theme": "Dark",
+        "elements": [
+          "Slider",
+          "Playback controls",
+          "Button group"
+        ]
+      },
+      "pixelplayer-89580798cd062b4e": {
+        "title": "Music library",
+        "theme": "Dark",
+        "elements": [
+          "Segmented control",
+          "Mini player",
+          "Navigation bar"
+        ]
+      }
+    },
+    "baca": {
+      "baca-e37cdfc28b03224d": {
+        "title": "Archive overview",
+        "theme": "Light",
+        "elements": [
+          "Search bar",
+          "Card",
+          "Navigation bar"
+        ]
+      }
+    },
+    "gumroad-stats": {
+      "gumroad-stats-6e7da3d5f7e000d7": {
+        "title": "Connect Gumroad",
+        "theme": "Light",
+        "elements": [
+          "Text field",
+          "Button",
+          "Floating toolbar"
+        ]
+      }
+    },
+    "installerx-revived": {
+      "installerx-revived-22d7323d2ce81ce7": {
+        "title": "Home and device information",
+        "theme": "Light",
+        "elements": [
+          "Card",
+          "Navigation bar",
+          "Banner"
+        ]
+      }
+    },
+    "med": {
+      "med-c7b535b8ebbf1e46": {
+        "title": "Welcome",
+        "theme": "Light",
+        "elements": [
+          "Onboarding",
+          "Button"
+        ]
+      }
+    },
+    "metrolist": {
+      "metrolist-5d81c4a50a9daa00": {
+        "title": "Welcome to Metrolist",
+        "theme": "Light",
+        "elements": [
+          "Onboarding",
+          "Button"
+        ]
+      }
+    },
+    "morphe-manager": {
+      "morphe-manager-16fe7b7f40d3ec18": {
+        "title": "Apps with no patch sources",
+        "theme": "Light",
+        "elements": [
+          "Empty state",
+          "Banner",
+          "Navigation bar"
+        ]
+      }
+    },
+    "nagramx": {
+      "nagramx-963c07d4f183f655": {
+        "title": "Messaging welcome screen",
+        "theme": "Light",
+        "elements": [
+          "Onboarding",
+          "Button"
+        ]
+      }
+    },
+    "adclose": {
+      "adclose-48bcefded0a8accf": {
+        "title": "Home and device information",
+        "theme": "Light",
+        "elements": [
+          "Navigation bar",
+          "Card",
+          "Banner"
+        ]
+      }
+    },
+    "animiru": {
+      "animiru-9aeea92403ddb138": {
+        "title": "Choose an appearance",
+        "theme": "Light",
+        "elements": [
+          "Onboarding",
+          "Segmented control",
+          "Card"
+        ]
+      }
+    },
+    "aniyomi": {
+      "aniyomi-74eadcb79f0a72f7": {
+        "title": "What’s new during setup",
+        "theme": "Light",
+        "elements": [
+          "Dialog",
+          "Onboarding"
+        ]
+      }
+    },
+    "aperture": {
+      "aperture-e2e6a21cab9aa766": {
+        "title": "Media access introduction",
+        "theme": "Dark",
+        "elements": [
+          "Onboarding",
+          "Button"
+        ]
+      }
+    },
+    "apperrorstracking": {
+      "apperrorstracking-d129b3e3b1e650de": {
+        "title": "Error handling demo",
+        "theme": "Light",
+        "elements": [
+          "Top app bar",
+          "Button group"
+        ]
+      }
+    }
+  },
+  "flows": {
+    "ilay-for-reddit": [
+      {
+        "id": "ilay-for-reddit-open-post-comments",
+        "title": "Open a post and read comments",
+        "description": "Follow the same post from the For You feed into the detail and comment views.",
+        "steps": [
+          {
+            "screenId": "ilay-for-reddit-5666eeb148ce9aa1",
+            "action": "Open the post from the For You feed."
+          },
+          {
+            "screenId": "ilay-for-reddit-9481ad547c4738dc",
+            "action": "Review the post and its media."
+          },
+          {
+            "screenId": "ilay-for-reddit-db66b13758a462ca",
+            "action": "Continue to the comment thread."
+          }
+        ]
+      }
+    ],
+    "cofi": [
+      {
+        "id": "cofi-start-brew-timer",
+        "title": "Start a brew timer",
+        "description": "Follow the Ultimate V60 recipe from the recipe list into its guided timer.",
+        "steps": [
+          {
+            "screenId": "cofi-9acf9b08290bb868",
+            "action": "Choose the Ultimate V60 recipe."
+          },
+          {
+            "screenId": "cofi-0054f3b8f7a0a3ce",
+            "action": "Follow the active brew timer and the next step."
+          }
+        ]
+      }
+    ],
+    "trainable": [
+      {
+        "id": "trainable-open-workout-routine",
+        "title": "Open a workout routine",
+        "description": "Open the Pull routine from the training list and inspect the exercises.",
+        "steps": [
+          {
+            "screenId": "trainable-6a8ac1b748bb23e8",
+            "action": "Choose Pull from Your Routines."
+          },
+          {
+            "screenId": "trainable-60e6f13b4768f3c6",
+            "action": "Review the exercise list and start action."
+          }
+        ]
+      }
+    ]
+  },
+  "categories": {
+    "gitling": "Developer tools",
+    "labnex": "Developer tools",
+    "gitnex": "Developer tools",
+    "diohub": "Developer tools",
+    "gloom-github": "Developer tools",
+    "odin": "Developer tools",
+    "zoho-apptics": "Developer tools",
+    "halfdot": "Developer tools",
+    "sound-profiles": "Device Automation",
+    "geto": "Device Automation",
+    "setedit": "Device Automation",
+    "key-mapper": "Device Automation",
+    "mute-reminder": "Device Automation",
+    "screen-orientation-control": "Device Automation",
+    "split-screen": "Device Automation",
+    "suidays": "Calendar",
+    "ueberboese": "Remotes & smart devices",
+    "openhab": "Remotes & smart devices",
+    "remote-numpad": "Remotes & smart devices",
+    "wled-native": "Remotes & smart devices",
+    "simple-wol": "Remotes & smart devices",
+    "wifiaudiostreaming-android": "Audio tools",
+    "metronome": "Audio tools",
+    "tack": "Audio tools",
+    "sound-meter": "Audio tools",
+    "musekit": "Audio tools",
+    "omgsoundboard": "Audio tools",
+    "tuner": "Audio tools",
+    "wikireader": "Readers",
+    "wikipedia": "Readers",
+    "bhagavad-gita": "Readers",
+    "network-scanner": "Network tools",
+    "private-dns-quick-toggle": "Network tools",
+    "neostumbler": "Network tools",
+    "nova": "Media Servers",
+    "etchdroid": "File Explorers",
+    "rsaf": "File Explorers",
+    "plainapp": "File Explorers",
+    "xtmapper": "Input tools",
+    "android-gyroscope-mc": "Input tools",
+    "randomix": "Calculators & converters",
+    "randomizer": "Calculators & converters",
+    "text-converter": "Calculators & converters",
+    "guessiron": "Calculators & converters",
+    "bubble-level": "Calculators & converters",
+    "menza": "Shopping & Household",
+    "deliveries": "Shopping & Household",
+    "coffee": "Device information",
+    "caffeine": "Device information",
+    "android-easter-egg": "Device information",
+    "carrier-vanity-name": "Device information",
+    "punch-hole-download-progress": "Download Managers",
+    "relabs-xda-developers": "Social Media",
+    "mastodon-lemmy-redirect": "Social Media",
+    "comboskin-for-4pda": "Social Media",
+    "gugal": "Browsers",
+    "apk-editor": "App Managers",
+    "installerx": "App Managers",
+    "installerx-revived": "App Managers",
+    "pi": "App Managers",
+    "universal-installer": "App Managers",
+    "classic-power-menu": "Root tools",
+    "gappsmod": "Root tools",
+    "dsu-sideloader": "Root tools",
+    "pixel-volte-patch": "Root tools",
+    "gms-flags": "Root tools",
+    "tsviewer": "Communication",
+    "kizzy": "Communication",
+    "bubble-notice": "Communication",
+    "ambient-music-mod": "Music Players",
+    "sinhala-lyrics-app": "Music Players",
+    "songsync": "Music Players",
+    "redomi": "Music Players",
+    "musicsearch": "Music Players",
+    "lyrics-grabbr": "Music Players",
+    "language-selector": "Personalization",
+    "pixel-search": "Personalization",
+    "mi-freeform": "Personalization",
+    "locus": "Maps/Navigation",
+    "prayer-times": "Health & Well-being",
+    "khushu": "Health & Well-being",
+    "otp-helper": "2FA",
+    "appverifier": "Security tools",
+    "filester": "Backup",
+    "nextcloud": "Backup",
+    "paperless-mobile": "Document readers"
+  }
+}

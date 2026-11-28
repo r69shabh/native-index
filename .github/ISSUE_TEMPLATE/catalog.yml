@@ -1,0 +1,17 @@
+name: Catalog correction
+description: Report an image, design classification, or component that needs review.
+title: "[Catalog] "
+body:
+  - type: input
+    id: reference
+    attributes:
+      label: Native Index link
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change?
+      description: Include a publisher link or other public evidence when available. Leave personal data out.
+    validations:
+      required: true

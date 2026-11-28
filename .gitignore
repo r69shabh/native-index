@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+.playwright-mcp/
+__pycache__/
+*.tmp
+/public/catalog/
+/public/catalog-icons/
+/.native-index-drafts/
+/public/coast.webp
