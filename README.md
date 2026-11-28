@@ -28,7 +28,7 @@ Connect a client using the [MCP setup](docs/mcp.md). Use the [design reference s
 
 ## Accounts and support
 
-[Free-plan setup](docs/setup.md) covers GitHub and email sign-in, MCP access, public email delivery, and the Buy Me a Coffee link.
+[Free-plan setup](docs/setup.md) covers GitHub and email sign-in, MCP access, email verification, and the Buy Me a Coffee link. You can [buy the maintainer a coffee](https://buymeacoffee.com/r69shabh).
 
 ## Catalog credits
 

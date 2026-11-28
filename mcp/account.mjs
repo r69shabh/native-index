@@ -1,33 +1,33 @@
-export function accountVerifier({ url, key, fetchUser = fetch } = {}) {
-  let endpoint;
-  try {
-    const project = new URL(url);
-    const local = ['localhost', '127.0.0.1', '[::1]'].includes(project.hostname);
-    if ((project.protocol === 'https:' || (local && project.protocol === 'http:')) &&
-        !project.username && !project.password && project.pathname === '/' && !project.search && !project.hash) {
-      endpoint = new URL('/auth/v1/user', project);
-    }
-  } catch { /* Account access is disabled until a project is configured. */ }
+export function accountVerifier({ projectId, key, fetchUser = fetch } = {}) {
   return async (token) => {
-    if (!endpoint || !key || !token || token.length > 8192 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return false;
+    if (!projectId || !key || !token || token.length > 8192 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return false;
     try {
+      const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8'));
+      const provider = claims.firebase?.sign_in_provider;
+      if (claims.aud !== projectId || claims.iss !== 'https://securetoken.google.com/' + projectId ||
+          typeof claims.sub !== 'string' || !claims.sub || !Number.isFinite(claims.exp) ||
+          claims.exp <= Date.now() / 1000 || !['password', 'github.com'].includes(provider)) return false;
+      const endpoint = new URL('https://identitytoolkit.googleapis.com/v1/accounts:lookup');
+      endpoint.searchParams.set('key', key);
       const response = await fetchUser(endpoint, {
-        headers: { apikey: key, Authorization: 'Bearer ' + token },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken: token }),
         redirect: 'error',
         signal: AbortSignal.timeout(5000),
       });
       if (!response.ok) return false;
-      const user = await response.json();
-      const providers = Array.isArray(user.app_metadata?.providers) ? user.app_metadata.providers : [user.app_metadata?.provider];
-      return Boolean(user.id && !user.is_anonymous &&
-        (providers.includes('github') || (providers.includes('email') && user.email_confirmed_at)));
+      const { users } = await response.json();
+      const user = users?.find((candidate) => candidate.localId === claims.sub);
+      // Firebase validates the ID token above. Use the current account record for verification.
+      return Boolean(user && !user.disabled && (provider === 'github.com' || user.emailVerified === true));
     } catch { return false; }
   };
 }
 
 export function verifyAccount(token = process.env.NATIVE_INDEX_ACCESS_TOKEN) {
   return accountVerifier({
-    url: process.env.NATIVE_INDEX_SUPABASE_URL,
-    key: process.env.NATIVE_INDEX_SUPABASE_PUBLISHABLE_KEY,
+    projectId: process.env.NATIVE_INDEX_FIREBASE_PROJECT_ID,
+    key: process.env.NATIVE_INDEX_FIREBASE_API_KEY,
   })(token);
 }

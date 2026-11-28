@@ -171,28 +171,42 @@ test('both actual stdio entry points deny all catalog access without a verified 
   }
 });
 
-test('account verification checks a trusted auth provider and rejects missing or unverified identities', async () => {
-  let provider = { id: 'account', app_metadata: { providers: ['github'] } };
+test('Firebase verification binds the token to the project and checks the current account', async () => {
+  const projectId = 'native-index-test';
+  const makeToken = (provider = 'github.com', claims = {}) => [
+    'header',
+    Buffer.from(JSON.stringify({
+      aud: projectId, iss: 'https://securetoken.google.com/' + projectId,
+      sub: 'account', exp: Math.floor(Date.now() / 1000) + 3600, firebase: { sign_in_provider: provider }, ...claims,
+    })).toString('base64url'),
+    'signature',
+  ].join('.');
+  let account = { localId: 'account' };
+  let requests = 0;
   const verify = accountVerifier({
-    url: 'https://auth.example.org', key: 'publishable-key',
+    projectId, key: 'web-key',
     fetchUser: async (url, options) => {
-      assert.equal(url.href, 'https://auth.example.org/auth/v1/user');
-      assert.equal(options.headers.Authorization, 'Bearer test.token.claim');
-      assert.equal(options.headers.apikey, 'publishable-key');
+      requests++;
+      assert.equal(url.href, 'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=web-key');
+      assert.equal(options.method, 'POST');
+      assert.match(JSON.parse(options.body).idToken, /^header\..+\.signature$/);
       assert.equal(options.redirect, 'error');
-      return provider ? Response.json(provider) : new Response(null, { status: 401 });
+      return account ? Response.json({ users: [account] }) : new Response(null, { status: 401 });
     },
   });
-  assert(await verify('test.token.claim'));
+  assert(await verify(makeToken()));
+  assert(!await verify(makeToken('google.com')));
+  assert(!await verify(makeToken('github.com', { aud: 'another-project' })));
+  assert(!await verify(makeToken('github.com', { exp: 0 })));
   assert(!await verify(undefined));
-  provider = { id: 'account', app_metadata: { providers: ['email'] } };
-  assert(!await verify('test.token.claim'));
-  provider.email_confirmed_at = '2026-11-28T00:00:00Z';
-  assert(await verify('test.token.claim'));
-  provider.is_anonymous = true;
-  assert(!await verify('test.token.claim'));
-  provider = undefined;
-  assert(!await verify('test.token.claim'));
+  assert.equal(requests, 1);
+  assert(!await verify(makeToken('password')));
+  account.emailVerified = true;
+  assert(await verify(makeToken('password')));
+  account.disabled = true;
+  assert(!await verify(makeToken()));
+  account = undefined;
+  assert(!await verify(makeToken()));
 });
 
 test('a capable IDE receives a contribution form and can accept or decline it', async (t) => {

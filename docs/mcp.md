@@ -2,15 +2,15 @@
 
 Both integrations read the same Android catalog as the website. Install the one that fits the task, or register both under separate names.
 
-Sign in to Native Index with GitHub or verified email and copy a token from Settings → MCP access. Set these variables in each MCP server's client configuration. For a self-hosted project, copy the project URL and publishable key from [the account setup](setup.md).
+Sign in to Native Index with GitHub or verified email and copy a token from Settings → MCP access. Set these variables in each MCP server's client configuration. For a self-hosted project, copy the project ID and web API key from [the account setup](setup.md).
 
 | Environment variable | Value |
 | --- | --- |
-| `NATIVE_INDEX_SUPABASE_URL` | Native Index Supabase project URL |
-| `NATIVE_INDEX_SUPABASE_PUBLISHABLE_KEY` | Project publishable key |
+| `NATIVE_INDEX_FIREBASE_PROJECT_ID` | Native Index Firebase project ID |
+| `NATIVE_INDEX_FIREBASE_API_KEY` | Firebase web API key |
 | `NATIVE_INDEX_ACCESS_TOKEN` | Your current account access token |
 
-Treat the access token as a password. It is the short-lived token for your Supabase session. Keep it in the client's local environment or secrets settings. If it expires, copy a new token from Settings and reload the connection. The HTTP transport uses the same project URL and key on the server and expects the client to send the access token in the Authorization bearer header.
+Treat the access token as a password. It is the short-lived Firebase ID token for your session. Keep it in the client's local environment or secrets settings. If it expires, copy a new token from Settings and reload the connection. The HTTP transport uses the same project ID and key on the server and expects the client to send the access token in the Authorization bearer header.
 
 ## Design references
 

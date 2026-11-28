@@ -1,21 +1,48 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { createClient, type Session } from '@supabase/supabase-js';
+import { initializeApp } from 'firebase/app';
+import {
+  createUserWithEmailAndPassword, getAuth, GithubAuthProvider, onAuthStateChanged, reload,
+  sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup,
+  signOut, updateProfile, type User,
+} from 'firebase/auth';
 import { Appearance } from './Appearance';
 import { ArrowOut, Back, Coffee, Copy, Git, Mail, Person, Settings as SettingsIcon, SignOut, Terminal } from './Icons';
 import './settings.css';
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-const auth = url && key ? createClient(url, key, { auth: { flowType: 'pkce' } }).auth : undefined;
+const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID;
+const apiKey = import.meta.env.VITE_FIREBASE_API_KEY;
+const appId = import.meta.env.VITE_FIREBASE_APP_ID;
+const auth = projectId && apiKey && appId ? getAuth(initializeApp({
+  projectId, apiKey, appId,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || projectId + '.firebaseapp.com',
+})) : undefined;
 const setup = 'https://github.com/r69shabh/native-index/blob/main/docs/mcp.md';
-const coffee = /^https:\/\/(?:www\.)?buymeacoffee\.com\/[\w-]+\/?$/.test(import.meta.env.VITE_BUY_ME_A_COFFEE_URL ?? '') ?
-  import.meta.env.VITE_BUY_ME_A_COFFEE_URL : undefined;
+const coffeeOverride = import.meta.env.VITE_BUY_ME_A_COFFEE_URL ?? '';
+const coffee = /^https:\/\/(?:www\.)?buymeacoffee\.com\/[\w-]+\/?$/.test(coffeeOverride)
+  ? coffeeOverride : 'https://buymeacoffee.com/r69shabh';
+
+function messageFor(error: unknown) {
+  const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : '';
+  switch (code) {
+    case 'auth/invalid-credential': return 'Check your email and password.';
+    case 'auth/weak-password': return 'Choose a stronger password.';
+    case 'auth/email-already-in-use': return 'This email has an account. Sign in or reset your password.';
+    case 'auth/account-exists-with-different-credential': return 'Sign in using the method you originally used for this email.';
+    case 'auth/popup-blocked': return 'Allow the sign-in popup, then try again.';
+    case 'auth/popup-closed-by-user': return 'The sign-in popup closed. Try again.';
+    case 'auth/unauthorized-domain': return 'Sign-in is unavailable at this site address.';
+    case 'auth/operation-not-allowed': return 'This sign-in method is awaiting setup.';
+    case 'auth/too-many-requests': return 'Too many attempts. Try again later.';
+    default: return 'Something went wrong. Try again.';
+  }
+}
 
 export function Settings() {
-  const [session, setSession] = useState<Session | null>();
+  const [user, setUser] = useState<User | null>();
+  const [verified, setVerified] = useState(false);
   const [email, setEmail] = useState('');
-  const [sentTo, setSentTo] = useState('');
-  const [code, setCode] = useState('');
+  const [password, setPassword] = useState('');
+  const [creating, setCreating] = useState(false);
   const [display, setDisplay] = useState('');
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState('');
@@ -25,18 +52,21 @@ export function Settings() {
   useEffect(() => {
     document.title = 'Settings — Native Index';
     if (!auth) return;
-    const { data } = auth.onAuthStateChange((event, next) => {
-      setSession(next);
+    let current = true;
+    let activeUser: User | null;
+    const unsubscribe = onAuthStateChanged(auth, (next) => {
+      activeUser = next;
+      setUser(next);
+      setVerified(Boolean(next?.emailVerified));
+      setDisplay(next?.displayName ?? '');
       if (!next) setMcpNotice('');
-      if (event !== 'TOKEN_REFRESHED') {
-        const name = next?.user.user_metadata.display_name ?? next?.user.user_metadata.full_name;
-        setDisplay(typeof name === 'string' ? name : '');
+      if (next && !next.emailVerified) {
+        void next.getIdTokenResult().then(({ signInProvider }) => {
+          if (current && activeUser === next) setVerified(signInProvider === 'github.com');
+        }).catch(() => {});
       }
-      if (next && new URLSearchParams(location.search).has('code')) history.replaceState(null, '', '/settings');
     });
-    const callbackError = new URLSearchParams(location.search).get('error_description');
-    if (callbackError) setError('GitHub sign-in did not finish. Try again.');
-    return () => data.subscription.unsubscribe();
+    return () => { current = false; unsubscribe(); };
   }, []);
 
   async function run(action: () => Promise<void>) {
@@ -44,7 +74,7 @@ export function Settings() {
     setNotice('');
     setError('');
     try { await action(); }
-    catch (failure) { setError(failure instanceof Error ? failure.message : 'Something went wrong. Try again.'); }
+    catch (failure) { setError(messageFor(failure)); }
     finally { setPending(false); }
   }
 
@@ -53,19 +83,16 @@ export function Settings() {
     if (!auth) return;
     const client = auth;
     void run(async () => {
-      if (!sentTo) {
-        const address = email.trim();
-        const { error } = await client.signInWithOtp({ email: address, options: { shouldCreateUser: true } });
-        if (error) throw error;
-        setSentTo(address);
-        setNotice('Check your email for the sign-in code.');
-        return;
+      const address = email.trim();
+      if (creating) {
+        const { user } = await createUserWithEmailAndPassword(client, address, password);
+        setPassword('');
+        await sendEmailVerification(user);
+        setNotice('Check your email for a verification link.');
+      } else {
+        await signInWithEmailAndPassword(client, address, password);
+        setPassword('');
       }
-      const { error } = await client.verifyOtp({ email: sentTo, token: code.trim(), type: 'email' });
-      if (error) throw error;
-      setSentTo('');
-      setCode('');
-      setNotice('Signed in.');
     });
   }
 
@@ -76,42 +103,57 @@ export function Settings() {
       <h1>Settings</h1>
       <section className="settings-section" aria-labelledby="account-title">
         <div className="settings-title"><Person size={22} /><h2 id="account-title">Account</h2></div>
-        {!auth ? <p>Account access is awaiting setup.</p> : session === undefined ? <p role="status">Loading account…</p> : session ?
+        {!auth ? <p>Account access is awaiting setup.</p> : user === undefined ? <p role="status">Loading account…</p> : user ?
           <form className="settings-form" onSubmit={(event) => {
             event.preventDefault();
             void run(async () => {
-              const { error } = await auth.updateUser({ data: { display_name: display.trim() } });
-              if (error) throw error;
+              await updateProfile(user, { displayName: display.trim() });
               setNotice('Profile saved.');
             });
           }}>
-            <span className="settings-email">{session.user.email ?? 'GitHub account'}</span>
+            <span className="settings-email">{user.email ?? 'GitHub account'}</span>
             <label>Display name<input autoComplete="nickname" value={display} maxLength={60} onChange={(event) => setDisplay(event.target.value)} /></label>
             <div className="settings-actions">
               <button className="primary-button" disabled={pending}>Save profile</button>
               <button type="button" className="text-button" disabled={pending} onClick={() => void run(async () => {
-                const { error } = await auth.signOut({ scope: 'local' });
-                if (error) throw error;
+                await signOut(auth);
                 setNotice('Signed out.');
               })}><SignOut size={17} /> Sign out</button>
             </div>
           </form> : <>
             <button className="secondary-button" disabled={pending} onClick={() => void run(async () => {
-              const { error } = await auth.signInWithOAuth({ provider: 'github', options: { redirectTo: location.origin + '/settings' } });
-              if (error) throw error;
+              await signInWithPopup(auth, new GithubAuthProvider());
             })}><Git size={19} /> Continue with GitHub</button>
             <form className="settings-form email-sign-in" onSubmit={emailSubmit}>
-              {sentTo ? <label>Code sent to {sentTo}<input value={code} onChange={(event) => setCode(event.target.value)}
-                autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6,10}" required autoFocus /></label> :
-                <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required /></label>}
+              <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required /></label>
+              <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)}
+                autoComplete={creating ? 'new-password' : 'current-password'} minLength={creating ? 6 : undefined} required /></label>
               <div className="settings-actions">
-                <button className="primary-button" disabled={pending}><Mail size={17} /> {sentTo ? 'Verify code' : 'Continue with email'}</button>
-                {sentTo && <button className="text-button" type="button" disabled={pending} onClick={() => {
-                  setSentTo(''); setCode(''); setError(''); setNotice('');
-                }}>Change email</button>}
+                <button className="primary-button" disabled={pending}><Mail size={17} /> {creating ? 'Create account' : 'Sign in with email'}</button>
+                <button className="text-button" type="button" disabled={pending} onClick={() => {
+                  setCreating(!creating); setError(''); setNotice('');
+                }}>{creating ? 'Sign in instead' : 'Create an account'}</button>
+                {!creating && <button className="text-button" type="button" disabled={pending || !email.trim()} onClick={() => void run(async () => {
+                  try { await sendPasswordResetEmail(auth, email.trim()); }
+                  catch (error) {
+                    if (typeof error !== 'object' || !error || !('code' in error) || error.code !== 'auth/user-not-found') throw error;
+                  }
+                  setNotice('If an account matches, we’ll send a reset link.');
+                })}>Reset password</button>}
               </div>
             </form>
           </>}
+        {user && !verified && <div className="settings-actions">
+          <button className="secondary-button" disabled={pending} onClick={() => void run(async () => {
+            await reload(user);
+            setVerified(user.emailVerified);
+            setNotice(user.emailVerified ? 'Email verified.' : 'Open the verification link in your email first.');
+          })}>Check verification</button>
+          <button className="text-button" disabled={pending} onClick={() => void run(async () => {
+            await sendEmailVerification(user);
+            setNotice('Verification link sent.');
+          })}>Resend link</button>
+        </div>}
         {notice && <p role="status">{notice}</p>}
         {error && <p className="account-error" role="alert">{error}</p>}
       </section>
@@ -120,11 +162,11 @@ export function Settings() {
       </section>
       <section className="settings-section" aria-labelledby="mcp-title">
         <div className="settings-title"><Terminal size={22} /><h2 id="mcp-title">MCP access</h2></div>
-        <p>{session ? 'Use a short-lived access token to connect your IDE.' : 'Sign in to connect your IDE.'}</p>
+        <p>{verified ? 'Use a short-lived access token to connect your IDE.' : user ? 'Verify your email to connect your IDE.' : 'Sign in to connect your IDE.'}</p>
         <div className="settings-actions">
-          {session && auth && <button className="secondary-button" disabled={pending} onClick={async () => {
+          {user && verified && <button className="secondary-button" disabled={pending} onClick={async () => {
             try {
-              await navigator.clipboard.writeText(session.access_token);
+              await navigator.clipboard.writeText(await user.getIdToken());
               setMcpNotice('MCP token copied.');
             } catch { setMcpNotice('Clipboard access was unavailable.'); }
           }}><Copy size={18} /> Copy access token</button>}
@@ -134,7 +176,7 @@ export function Settings() {
       </section>
       <section className="settings-section settings-row" aria-labelledby="support-title">
         <div className="settings-title"><Coffee size={22} /><h2 id="support-title">Buy me a coffee</h2></div>
-        {coffee ? <a className="secondary-button" href={coffee}>Support Native Index <ArrowOut size={17} /></a> : <span className="settings-meta">Link pending</span>}
+        <a className="secondary-button" href={coffee}>Support Native Index <ArrowOut size={17} /></a>
       </section>
     </main>
   </>;
