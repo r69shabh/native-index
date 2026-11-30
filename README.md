@@ -10,6 +10,7 @@
     <a href="https://buymeacoffee.com/r69shabh"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=111111"></a>
   </p>
   <p>
+    <a href="https://native-index-gilt.vercel.app/">Open Native Index</a> ·
     <a href="#take-a-tour">Take a tour</a> ·
     <a href="docs/catalog-coverage.md">Catalog coverage</a> ·
     <a href="#connect-your-ide">Connect your IDE</a> ·
