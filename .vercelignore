@@ -1,0 +1,12 @@
+.env*
+.git/
+.vercel/
+.playwright-mcp/
+.native-index-drafts/
+dist/
+node_modules/
+deliverables/
+docs/media/
+public/catalog/
+public/catalog-icons/
+public/coast.webp

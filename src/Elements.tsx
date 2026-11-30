@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Component } from 'lucide-react';
 import type { CatalogApp, Capture } from './catalog';
 import type { Region } from './catalog-policy';
+import { captureSource } from './Capture';
 
 export type ElementExample = { app: CatalogApp; screen: Capture; region: Region };
 export type ElementGroup = { label: string; examples: ElementExample[] };
@@ -16,11 +17,12 @@ const families: Record<string, string[]> = {
 function ElementCrop({ screen, region }: { screen: Capture; region: Region }) {
   const [failedSrc, setFailedSrc] = useState<string>();
   if (screen.media.kind !== 'image') return null;
-  const { width, height, src } = screen.media;
+  const { width, height } = screen.media;
+  const src = captureSource(screen);
   const ratio = width * region.width / (height * region.height);
-  if (failedSrc === src) return <span className="capture-unavailable">Image unavailable</span>;
+  if (!src || failedSrc === src) return <span className="capture-unavailable">Image unavailable</span>;
   return <span className="element-crop" style={{ aspectRatio: ratio, width: `min(100%, ${Math.min(330, ratio * 176)}px)` }}>
-    <img src={src} alt="" width={width} height={height} loading="lazy" decoding="async" onError={() => setFailedSrc(src)} style={{
+    <img src={src} alt="" width={width} height={height} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailedSrc(src)} style={{
       width: `${100 / region.width}%`,
       insetInlineStart: `${-100 * region.x / region.width}%`,
       top: `${-100 * region.y / region.height}%`,

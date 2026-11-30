@@ -4,6 +4,13 @@ import { ArrowLeft, ArrowRight, BatteryFull, BookOpen, Camera, Check, ChevronLef
 import type { Capture as CaptureData } from './catalog';
 import './capture.css';
 
+export function captureSource(screen: CaptureData) {
+  if (screen.media.kind !== 'image') return undefined;
+  if (import.meta.env.VITE_USE_PUBLISHER_REFERENCES !== '1' || screen.media.src.startsWith('/contributed/')) return screen.media.src;
+  const original = screen.publisherImage;
+  return original?.startsWith('https://') ? original : undefined;
+}
+
 function SamplePhoto() {
   const [failed, setFailed] = useState(false);
   return failed ? null : <img src={`${import.meta.env.BASE_URL}coast.webp`} alt="" onError={() => setFailed(true)} />;
@@ -91,11 +98,12 @@ function Habits() {
 
 function CaptureImage({ screen, region }: { screen: CaptureData & { media: Extract<CaptureData['media'], { kind: 'image' }> }; region?: Region }) {
   const [failed, setFailed] = useState(false);
-  const { src, width, height } = screen.media;
+  const { width, height } = screen.media;
+  const src = captureSource(screen);
   const alt = [screen.title, screen.description].filter(Boolean).join('. ');
-  if (failed) return <span className="capture-unavailable">Image unavailable</span>;
+  if (failed || !src) return <span className="capture-unavailable">Image unavailable</span>;
   const image = <img className={`capture-image ${screen.frame === 'rounded-device' ? 'capture-image--device' : ''}`}
-    src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
+    src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
   if (!region) return image;
   return <span className="capture-focus">
     {image}

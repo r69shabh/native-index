@@ -7,3 +7,5 @@ Publisher images, trademarks, and product interfaces retain their respective rig
 Approved contributions under `public/contributed/` carry individual credit and permission evidence in the corresponding `contributions/apps/` manifests. Apply the terms recorded there when reusing those images.
 
 The interface uses a subset of Google's [Material Symbols Rounded](https://github.com/google/material-design-icons), under [Apache 2.0](public/fonts/material-symbols-LICENSE.txt), and [Manrope](https://github.com/sharanda/manrope) through Fontsource under the [SIL Open Font License](public/fonts/manrope-OFL.txt).
+
+The MCP picker uses the Codex, Claude, and Cursor marks from [Lobe Icons](https://github.com/lobehub/lobe-icons) under its [MIT license](public/clients/lobe-icons-LICENSE.txt), and the [VS Code icon](https://github.com/microsoft/vscode/blob/main/resources/linux/code.png) from Microsoft. The marks identify supported clients.
