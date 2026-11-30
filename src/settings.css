@@ -1,18 +1,72 @@
-.settings-main, .settings-header { width: min(100% - 36px, 628px); margin-inline: auto; }
+.settings-main, .settings-header { width: min(100% - 48px, 970px); margin-inline: auto; }
 .settings-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; }
-.settings-main { padding: 22px 0 56px; }
-.settings-main h1 { font-size: clamp(36px, 6vw, 52px); letter-spacing: -.045em; margin: 0 0 22px; }
-.settings-section { margin-top: 10px; padding: clamp(16px, 4vw, 25px); border-radius: 24px; background: var(--surface-low); }
+.settings-main { padding: 28px 0 60px; }
+.settings-main h1 { font-size: clamp(36px, 6vw, 52px); letter-spacing: -.04em; line-height: 1.1; margin: 0 0 24px; }
+.settings-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .91fr); gap: 12px; align-items: start; }
+.settings-account { grid-row: span 3; }
+.settings-section { min-width: 0; padding: clamp(16px, 3vw, 24px); border-radius: 22px; background: var(--surface-low); }
 .settings-title { display: flex; align-items: center; gap: 10px; }
 .settings-title .icon-symbol { color: var(--violet); }
 .settings-title h2 { font-size: 18px; margin: 0; letter-spacing: -.02em; }
-.settings-title + :is(.secondary-button, .settings-form) { margin-top: 13px; }
-.settings-section p { color: var(--muted); margin: 8px 0 10px; font-size: 14px; line-height: 1.55; }
-.settings-row, .settings-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+.settings-title + :is(.secondary-button, .settings-form) { margin-top: 16px; }
+.settings-section p, .mcp-setup-copy { color: var(--muted); margin: 8px 0 12px; font-size: 14px; line-height: 1.55; }
+.settings-row, .settings-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; }
 .settings-actions { justify-content: flex-start; }
-.settings-form { display: grid; gap: 10px; }
-.settings-form label { display: grid; gap: 6px; font-weight: 650; font-size: 14px; }
+.settings-form { display: grid; gap: 12px; }
+.settings-form label, .settings-preferences > div { font-weight: 650; font-size: 14px; }
+.settings-form label { display: grid; gap: 6px; }
 .settings-form input { width: 100%; min-height: 46px; padding: 9px 14px; color: var(--ink); background: var(--base); border: 1px solid var(--surface-high); border-radius: 13px; font-size: 16px; }
-.email-sign-in { margin-top: 15px; }
-.settings-meta, .settings-email { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.email-sign-in { margin-top: 16px; }
+.settings-email { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
 .settings-section .account-error { color: light-dark(#92271a, #ffb1a4); }
+.settings-preferences { display: grid; gap: 8px; margin-top: 14px; }
+.settings-preferences .dropdown-trigger { min-width: 112px; }
+.settings-preferences + p { margin-bottom: 0; }
+
+.mcp-dialog {
+  width: min(100% - 28px, 660px);
+  max-height: min(820px, calc(100dvh - 28px));
+  color: var(--ink);
+  background: var(--base);
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 18px 64px #0005;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.mcp-dialog::backdrop { background: #15121d9c; }
+.mcp-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 20px 20px 10px; }
+.mcp-dialog-head h2 { font-size: clamp(24px, 5vw, 30px); letter-spacing: -.035em; margin: 3px 0 4px; line-height: 1.1; }
+.mcp-dialog-head p { color: var(--muted); font-size: 14px; margin: 0; }
+.mcp-dialog-head .icon-button { flex: 0 0 44px; }
+.mcp-dialog-body { padding: 8px 20px 20px; }
+.mcp-clients { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.mcp-client { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 84px; padding: 8px 5px; border: 0; border-radius: 15px; background: var(--surface-low); font-weight: 650; font-size: 13px; }
+.mcp-client:hover, .mcp-client[aria-pressed="true"] { background: var(--tonal); color: var(--violet); }
+.mcp-client[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--violet); }
+.mcp-client-icon { display: grid; place-items: center; width: 38px; height: 38px; background: white; border-radius: 12px; }
+.mcp-client-icon img { object-fit: contain; }
+.mcp-roles { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 10px; }
+.mcp-roles [aria-pressed="true"] { color: var(--on-primary); background: var(--violet); }
+.mcp-setup-copy code { color: var(--ink); overflow-wrap: anywhere; }
+.mcp-config { min-width: 0; border-radius: 15px; overflow: hidden; background: var(--surface-low); }
+.mcp-config-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 8px 2px 12px; color: var(--muted); font-size: 13px; font-weight: 650; }
+.mcp-config-head > span { display: flex; align-items: center; gap: 6px; }
+.mcp-config pre { margin: 0; padding: 2px 12px 14px; max-height: 168px; font-size: 12px; line-height: 1.55; overflow: auto; }
+.mcp-config pre:focus-visible { outline: 2px solid var(--violet); outline-offset: -2px; }
+.mcp-dialog-actions { margin-top: 6px; }
+
+@media (max-width: 680px) {
+  .settings-main, .settings-header { width: min(100% - 32px, 460px); }
+  .settings-main { padding-top: 12px; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .settings-account { grid-row: auto; }
+}
+@media (max-width: 420px) {
+  .mcp-clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mcp-dialog-head { padding: 16px 14px 8px; }
+  .mcp-dialog-body { padding: 6px 14px 16px; }
+  .mcp-client { min-height: 49px; flex-direction: row; justify-content: flex-start; padding-inline: 6px; text-align: left; line-height: 1.2; }
+  .mcp-client-icon { width: 30px; height: 30px; flex: none; border-radius: 8px; }
+  .mcp-client-icon img { width: 18px; height: 18px; }
+}

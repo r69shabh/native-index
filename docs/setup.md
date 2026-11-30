@@ -1,5 +1,24 @@
 # Set up Native Index on a free plan
 
+## Run locally
+
+Use Node.js 22.18 or newer. Clone the repository, install the dependencies, and start Vite.
+
+```sh
+git clone https://github.com/r69shabh/native-index.git
+cd native-index
+npm ci
+npm run dev -- --port 4173
+```
+
+Open [the library](http://127.0.0.1:4173/explore). Browsing works without an account. The project can also build as a static site with `npm run build`.
+
+### Restore publisher media
+
+A fresh clone includes catalog metadata and approved contributed assets. With [Pillow](https://pillow.readthedocs.io/en/stable/installation/basic-installation.html) installed, run `python3 scripts/restore_catalog_screens.py boxlore ilay-for-reddit` to restore matching publisher images for those apps. Pass other app IDs to restore their images. Use `python3 scripts/collect_catalog_icons.py --restore` for publisher logos. Local device captures require their original files or a fresh capture.
+
+On Vercel, set `VITE_USE_PUBLISHER_REFERENCES=1` to load reviewed images at their original publisher URLs. Add the public Vercel domain to Firebase Authentication’s authorized domains. Review the [media and attribution notes](../THIRD_PARTY.md) before serving additional assets.
+
 ## Accounts
 
 1. Create a [Firebase Spark project](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) and [register a web app](https://firebase.google.com/docs/web/setup). Copy `.env.example` to `.env.local` and set the Firebase project ID, web API key, auth domain, and app ID from the Firebase SDK configuration.

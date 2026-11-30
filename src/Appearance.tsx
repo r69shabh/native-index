@@ -14,7 +14,7 @@ function setPageAppearance(value: string) {
   else delete document.documentElement.dataset.theme;
 }
 
-export function Appearance() {
+export function Appearance({ showLabel = false }: { showLabel?: boolean } = {}) {
   const [value, setValue] = useState(() => document.documentElement.dataset.theme ?? 'system');
   const Icon = appearances.find((option) => option.value === value)?.icon ?? Monitor;
 
@@ -29,8 +29,8 @@ export function Appearance() {
     return () => window.removeEventListener('storage', sync);
   }, []);
 
-  return <Dropdown label="Appearance" className="icon-button appearance-trigger" value={value} options={appearances}
-    icon={<Icon aria-hidden="true" size={20} />}
+  return <Dropdown label={showLabel ? 'Theme' : 'Appearance'} className={showLabel ? 'field-trigger' : 'icon-button appearance-trigger'} value={value} options={appearances}
+    icon={showLabel ? undefined : <Icon aria-hidden="true" size={20} />}
     onChange={(next) => {
       setPageAppearance(next);
       setValue(next);

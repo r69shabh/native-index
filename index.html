@@ -8,6 +8,8 @@
       try {
         const appearance = localStorage.getItem('native-index-appearance');
         if (appearance === 'light' || appearance === 'dark') document.documentElement.dataset.theme = appearance;
+        const accent = localStorage.getItem('native-index-accent');
+        if (['sage', 'sky', 'clay'].includes(accent)) document.documentElement.dataset.accent = accent;
       } catch {}
     </script>
     <meta name="description" content="Browse Android apps, screens, flows, and UI elements in the Native Index design library." />

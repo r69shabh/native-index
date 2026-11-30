@@ -20,7 +20,7 @@ Use Node.js 22.18 or newer and run `npm ci` in a Native Index checkout. Register
 codex mcp add native-index -- node /absolute/path/to/native-index/mcp/design.mjs
 ```
 
-Ask the assistant to find native Android references for a screen or flow, then apply the relevant interaction patterns to your app. Use `search_screens`, `browse_ui_elements`, and `get_flow` to locate references. `get_screen` includes inline images when the local file fits the 2 MiB response limit and provides the original publisher image URL when captured in the catalog. See the repository [README](../README.md) to restore available publisher files on a fresh clone.
+Ask the assistant to find native Android references for a screen or flow, then apply the relevant interaction patterns to your app. Use `search_screens`, `browse_ui_elements`, and `get_flow` to locate references. `get_screen` includes inline images when the local file fits the 2 MiB response limit and provides the original publisher image URL when captured in the catalog. See [Restore publisher media](setup.md#restore-publisher-media) for a fresh clone.
 
 For discovery over Streamable HTTP, run `npm run mcp:http` and use `http://127.0.0.1:4174/mcp`. By default, reference links point at `http://127.0.0.1:4173`. Set `NATIVE_INDEX_SITE_URL` in the server's environment to link to a different instance.
 
@@ -35,6 +35,8 @@ codex mcp add native-index-contribute --env NATIVE_INDEX_WORKSPACE=/absolute/pat
 Ask the assistant to contribute a specific app or screen. `open_contribution_form` renders a native form for the app ID when the client supports MCP form elicitation. On a client without form support, the assistant can collect the same details in chat and call the validation and staging tools. The form uses a PNG path in the local workspace and creates a draft. The assistant researches official sources, finds or captures usable app UI, prepares cropped PNGs and component bounds, adds tags, and validates and stages a draft under `.native-index-drafts/`. The assistant uses your GitHub tooling to push a branch and open a pull request when you request submission. The [contribution guide](../CONTRIBUTING.md) covers review and CI.
 
 ## Other MCP clients
+
+In the Native Index website, open **Settings → Set up MCP** and choose Codex, Claude Desktop, Cursor, or VS Code. Copy the configuration for the design or contribution server. Use absolute paths and paste a current account token in your client’s private configuration.
 
 Add the corresponding server entry to your MCP client configuration. Use absolute paths and copy the whole requested skill folder into your client's configured skills directory.
 
