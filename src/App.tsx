@@ -28,7 +28,11 @@ function readCollections(): SavedCollection[] {
   } catch { return []; }
 }
 const savedStorage = 'native-index-saved';
-const allScreens = catalog.flatMap((app) => app.screens.map((screen) => ({ app, screen })));
+function hasPreview(screen: Screen) {
+  return screen.media.kind === 'sample' || Boolean(captureSource(screen));
+}
+const allScreens = catalog.flatMap((app) => app.screens.filter(hasPreview).map((screen) => ({ app, screen })));
+const appsWithPreviews = new Set(allScreens.map(({ app }) => app.id));
 const allFlows = catalog.flatMap((app) => app.flows.map((flow) => ({ app, flow })));
 const referencePages = [...catalog, ...sampleCatalog];
 const screensById = new Map(referencePages.flatMap((app) => [...app.screens, ...(app.gallery ?? [])].map((screen) => [screen.id, { app, screen }] as const)));
@@ -161,7 +165,8 @@ function AppCard({ app, open }: { app: CatalogApp; open: (target: Target) => voi
 }
 
 function CatalogTile({ app }: { app: CatalogApp }) {
-  const cover = app.screens.find((screen) => screen.media.kind === 'sample' || captureSource(screen));
+  const previews = app.screens.filter(hasPreview);
+  const cover = previews[0];
   return <a href={appPath(app)} className="catalog-tile" aria-label={`Open ${app.name}`}>
     <div className="catalog-cover" aria-hidden="true">
       {cover ? <Capture screen={cover} /> : <AppMark icon={app.icon} src={app.iconUrl} />}
@@ -171,7 +176,7 @@ function CatalogTile({ app }: { app: CatalogApp }) {
       <div><h3>{app.name}</h3><p>{app.category}</p></div>
       <ArrowUpRight className="catalog-arrow" size={18} />
     </div>
-    <div className="catalog-card-footer"><span>{app.design}</span><span className="media-status">{app.screens.length ? `${app.screens.length} ${app.screens.length === 1 ? 'screen' : 'screens'}` : app.gallery?.length ? 'Source gallery only' : 'Screens pending'}</span></div>
+    <div className="catalog-card-footer"><span>{app.design}</span><span className="media-status">{previews.length ? `${previews.length} ${previews.length === 1 ? 'screen' : 'screens'}` : app.screens.length ? 'Sources linked' : app.gallery?.length ? 'Source gallery only' : 'Screens pending'}</span></div>
   </a>;
 }
 
@@ -342,8 +347,8 @@ export function App() {
   const appMatches = (app: CatalogApp) => (!design || app.design === design) &&
     (!category || app.category === category || app.classifications?.some((entry) => entry.category === category));
   const screenMatches = (screen: Screen) => (!theme || screen.theme === theme) && (!element || screen.elements.includes(element));
-  const filteredApps = catalog.filter((app) => appMatches(app) && (!theme && !element || app.screens.some(screenMatches)) &&
-    (media === 'all' || (media === 'screens' ? app.screens.length > 0 : !app.screens.length && Boolean(app.gallery?.length))) &&
+  const filteredApps = catalog.filter((app) => appMatches(app) && (!theme && !element || app.screens.some((screen) => hasPreview(screen) && screenMatches(screen))) &&
+    (media === 'all' || (media === 'screens' ? appsWithPreviews.has(app.id) : !app.screens.length && Boolean(app.gallery?.length))) &&
     matches(query, app.name, app.description, app.design, app.category, app.package ?? '', ...(app.tags ?? []),
       ...(app.classifications ?? []).flatMap(({ group, category, subcategory }) => [group, category, subcategory]),
       ...app.screens.flatMap((screen) => [...screen.elements, ...(screen.tags ?? [])])));
@@ -352,7 +357,7 @@ export function App() {
     matches(query, app.name, screen.title, screen.description, ...screen.elements, ...(screen.tags ?? [])));
   const filteredFlows = allFlows.filter(({ app, flow }) => {
     const screens = app.screens.filter((screen) => flow.steps.some((step) => step.screenId === screen.id));
-    return appMatches(app) && (!theme && !element || screens.some(screenMatches)) &&
+    return appMatches(app) && screens.every(hasPreview) && (!theme && !element || screens.some(screenMatches)) &&
       matches(query, app.name, flow.title, flow.description, ...screens.flatMap((screen) => [screen.title, ...screen.elements]));
   });
   const groups = view === 'elements' ? elements.filter((label) => (!component || component === label) && (!element || element === label)).map((label) => ({
