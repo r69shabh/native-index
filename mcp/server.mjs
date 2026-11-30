@@ -40,9 +40,15 @@ function categoryInfo(app) {
   return { id: app.id, name: app.name, category: app.category, design: app.design, verifiedScreens: app.screens.length, sourceImages: app.gallery?.length ?? 0 };
 }
 function screenInfo(app, screen) {
+  const origins = {
+    'publisher-render': 'publisher UI test render',
+    'publisher-screenshot': 'visually reviewed publisher screenshot',
+    emulator: 'emulator capture',
+    device: 'device capture',
+  };
   return {
     id: screen.id, appId: app.id, appName: app.name, title: screen.title, design: app.design, theme: screen.theme, elements: screen.elements,
-    tags: screen.tags ?? [], regions: screen.regions ?? [], origin: screen.origin === 'publisher-render' ? 'publisher UI test render' : screen.capture || screen.origin === 'device' ? 'device capture' : 'reviewed app capture',
+    tags: screen.tags ?? [], regions: screen.regions ?? [], origin: origins[screen.origin] ?? 'reviewed app capture',
     viewport: screen.frame === 'rounded-device' ? { cornerRadiusX: 0.116, cornerRadiusY: 0.052 } : undefined,
     source: screen.source, capture: screen.capture, rights: screen.rights,
     asset: screen.media.kind === 'image' ? { width: screen.media.width, height: screen.media.height, resourceUri: `native-index://screens/${screen.id}`, publisherImageUrl: screen.publisherImage } : undefined,

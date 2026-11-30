@@ -243,6 +243,11 @@ dialog::backdrop { background: light-dark(#23193466, #09060bd1); }
 .catalog-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 12px; min-height: 38px; }
 .catalog-heading h2 { font-size: 23px; letter-spacing: -.025em; line-height: 1.12; }
 .catalog-heading > span, .catalog-sort > span { color: var(--muted); font-size: 14px; }
+.catalog-browse { flex-wrap: wrap; }
+.catalog-scope { display: flex; gap: 4px; flex-wrap: wrap; padding: 4px; border-radius: 18px; background: var(--surface-low); }
+.catalog-scope-option { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 660; }
+.catalog-scope-option:hover { background: var(--surface-high); color: var(--ink); }
+.catalog-scope-option[aria-pressed="true"] { background: var(--tonal); color: var(--violet); }
 .catalog-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
 .catalog-tile { display: block; text-decoration: none; background: var(--surface-low); border-radius: 25px; overflow: hidden; transition: background-color 150ms ease; }
 .catalog-tile:hover { background: var(--tonal); }
@@ -324,6 +329,7 @@ dialog::backdrop { background: light-dark(#23193466, #09060bd1); }
 .element-index { display: grid; gap: 29px; }
 .element-index h2, .component-detail h2 { font-size: 24px; margin-bottom: 12px; }
 .component-detail > .text-button { margin: 0 0 8px -12px; }
+.component-coverage { color: var(--muted); font-size: 14px; margin: -6px 0 12px; }
 .element-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .element-tile { display: block; min-width: 0; border: 0; padding: 0; background: var(--surface-low); color: var(--ink); text-align: left; border-radius: 20px; overflow: hidden; }
 .element-tile:hover { background: var(--tonal); }

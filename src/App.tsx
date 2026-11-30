@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, CloudSun, Command, Headphones, Info, ListChecks, Link2, Map as MapIcon, X } from 'lucide-react';
-import { Bookmark, Component, Grid2X2, Images, Layers3, Route, Search, SlidersHorizontal, Smartphone, Person, Folder, Git, Copy } from './Icons';
+import { Bookmark, Component, Grid2X2, Images, Route, Search, SlidersHorizontal, Smartphone, Person, Folder, Git, Copy } from './Icons';
 import { Capture } from './Capture';
 import { Appearance } from './Appearance';
 import { Dropdown } from './Dropdown';
@@ -33,9 +33,15 @@ const referencePages = [...catalog, ...sampleCatalog];
 const screensById = new Map(referencePages.flatMap((app) => [...app.screens, ...(app.gallery ?? [])].map((screen) => [screen.id, { app, screen }] as const)));
 const flowsById = new Map([...allFlows, ...sampleCatalog.flatMap((app) => app.flows.map((flow) => ({ app, flow })))].map((entry) => [entry.flow.id, entry]));
 const pageSize = 24;
-const expressive = 'Material 3 Expressive';
+const appPageSize = 12;
+const featuredStyles = ['Material You', 'Material 3', 'Material 3 Expressive'] as const;
+const appAvailability = [
+  { value: 'screens', label: 'With screens' },
+  { value: 'all', label: 'All apps' },
+  { value: 'gallery', label: 'Source only' },
+] as const;
 const screenThemes = ['Light', 'Dark'];
-const noFilters = { design: '', category: '', theme: '', element: '', media: '' };
+const noFilters = { design: '', category: '', theme: '', element: '' };
 const categoryOptions = filterOptions('All categories', categories);
 const sortOptions = [{ label: 'Featured', value: '' }, { label: 'Name A–Z', value: 'name' }];
 const filterFields = [
@@ -43,7 +49,6 @@ const filterFields = [
   { key: 'category', label: 'Category', options: categoryOptions },
   { key: 'theme', label: 'Screen theme', options: filterOptions('Any theme', screenThemes) },
   { key: 'element', label: 'UI element', options: filterOptions('All elements', elements) },
-  { key: 'media', label: 'Capture availability', options: [{ label: 'All apps', value: '' }, { label: 'Verified app screens', value: 'screens' }, { label: 'Source gallery only', value: 'gallery' }] },
 ] as const;
 
 function filterOptions(all: string, values: readonly string[]) {
@@ -171,9 +176,10 @@ function CatalogTile({ app }: { app: CatalogApp }) {
 }
 
 function ScreenTile({ app, screen, open }: { app: CatalogApp; screen: Screen; open: (target: Target) => void }) {
+  const status = screen.imageKind === 'promo' ? 'Publisher preview' : screen.imageKind === 'unreviewed' ? 'Awaiting review' : undefined;
   return <button className="screen-tile" onClick={() => open(screenTarget(screen))}>
     <span className="tile-media"><Capture screen={screen} /></span>
-    <span className="tile-caption"><span><strong>{screen.title}</strong><small>{[app.name, screen.theme].filter(Boolean).join(' · ')}</small></span><ArrowUpRight size={18} /></span>
+    <span className="tile-caption"><span><strong>{screen.title}</strong><small>{status ?? [app.name, screen.theme].filter(Boolean).join(' · ')}</small></span><ArrowUpRight size={18} /></span>
   </button>;
 }
 
@@ -256,7 +262,7 @@ export function App() {
 
   function update(changes: Record<string, string | undefined>, mode: 'push' | 'replace' = 'push', overlay = false) {
     const next = readUrl();
-    if (Object.keys(changes).some((key) => ['view', 'q', 'sort', ...Object.keys(noFilters)].includes(key))) next.delete('page');
+    if (Object.keys(changes).some((key) => ['view', 'q', 'sort', 'media', 'component', ...Object.keys(noFilters)].includes(key))) next.delete('page');
     for (const [key, value] of Object.entries(changes)) {
       if (value) next.set(key, value);
       else next.delete(key);
@@ -328,20 +334,19 @@ export function App() {
   const category = categories.find((value) => value === params.get('category'));
   const theme = screenThemes.find((value) => value === params.get('theme'));
   const element = elements.find((value) => value === params.get('element'));
-  const media = ['screens', 'gallery'].find((value) => value === params.get('media')) ?? '';
-  const appliedFilters = { design: design ?? '', category: category ?? '', theme: theme ?? '', element: element ?? '', media };
+  const component = elements.find((value) => value === params.get('component'));
+  const media = appAvailability.find(({ value }) => value === params.get('media'))?.value ?? (query.trim() ? 'all' : 'screens');
+  const appliedFilters = { design: design ?? '', category: category ?? '', theme: theme ?? '', element: element ?? '' };
   const filters = Object.values(appliedFilters).filter(Boolean).length;
-  const isExpressive = design === expressive;
   const appMatches = (app: CatalogApp) => (!design || app.design === design) &&
-    (!category || app.category === category || app.classifications?.some((entry) => entry.category === category)) &&
-    (!media || (media === 'screens' ? app.screens.length > 0 : !app.screens.length && Boolean(app.gallery?.length)));
+    (!category || app.category === category || app.classifications?.some((entry) => entry.category === category));
   const screenMatches = (screen: Screen) => (!theme || screen.theme === theme) && (!element || screen.elements.includes(element));
   const filteredApps = catalog.filter((app) => appMatches(app) && (!theme && !element || app.screens.some(screenMatches)) &&
+    (media === 'all' || (media === 'screens' ? app.screens.length > 0 : !app.screens.length && Boolean(app.gallery?.length))) &&
     matches(query, app.name, app.description, app.design, app.category, app.package ?? '', ...(app.tags ?? []),
       ...(app.classifications ?? []).flatMap(({ group, category, subcategory }) => [group, category, subcategory]),
       ...app.screens.flatMap((screen) => [...screen.elements, ...(screen.tags ?? [])])));
-  if (params.get('sort') === 'name') filteredApps.sort((first, second) =>
-    Number(second.screens.length > 0) - Number(first.screens.length > 0) || first.name.localeCompare(second.name));
+  if (params.get('sort') === 'name') filteredApps.sort((first, second) => first.name.localeCompare(second.name));
   const filteredScreens = allScreens.filter(({ app, screen }) => appMatches(app) && screenMatches(screen) &&
     matches(query, app.name, screen.title, screen.description, ...screen.elements, ...(screen.tags ?? [])));
   const filteredFlows = allFlows.filter(({ app, flow }) => {
@@ -349,7 +354,7 @@ export function App() {
     return appMatches(app) && (!theme && !element || screens.some(screenMatches)) &&
       matches(query, app.name, flow.title, flow.description, ...screens.flatMap((screen) => [screen.title, ...screen.elements]));
   });
-  const groups = view === 'elements' ? elements.filter((label) => !element || element === label).map((label) => ({
+  const groups = view === 'elements' ? elements.filter((label) => (!component || component === label) && (!element || element === label)).map((label) => ({
     label,
     examples: allScreens.flatMap(({ app, screen }) => appMatches(app) && (!theme || screen.theme === theme) && matches(query, label, app.name, screen.title)
       ? (screen.regions ?? []).filter((region) => region.element === label).map((region) => ({ app, screen, region }))
@@ -358,12 +363,13 @@ export function App() {
   const visibleSavedScreens = [...screensById.values()].filter(({ app, screen }) =>
     (screen.imageKind === 'screen' || app.sample) && saved.has(`screen:${screen.id}`) && (!activeCollection || activeCollection.references.includes(`screen:${screen.id}`)) && matches(query, app.name, screen.title, ...screen.elements, ...(screen.tags ?? [])));
   const visibleSavedFlows = [...flowsById.values()].filter(({ app, flow }) => saved.has(`flow:${flow.id}`) && (!activeCollection || activeCollection.references.includes(`flow:${flow.id}`)) && matches(query, app.name, flow.title));
-  const count = { apps: filteredApps.length, screens: filteredScreens.length, flows: filteredFlows.length, elements: groups.length, saved: visibleSavedScreens.length + visibleSavedFlows.length }[view];
-  const countLabel = { apps: 'app', screens: 'screen', flows: 'flow', elements: 'UI element', saved: 'reference' }[view];
+  const count = { apps: filteredApps.length, screens: filteredScreens.length, flows: filteredFlows.length, elements: component ? (groups[0]?.examples.length ?? 0) : groups.length, saved: visibleSavedScreens.length + visibleSavedFlows.length }[view];
+  const countLabel = { apps: 'app', screens: 'screen', flows: 'flow', elements: component ? 'example' : 'UI element', saved: 'reference' }[view];
   const appRoute = location.pathname.startsWith('/apps/');
-  const pages = Math.max(1, Math.ceil(count / pageSize));
+  const rowsPerPage = view === 'apps' ? appPageSize : pageSize;
+  const pages = Math.max(1, Math.ceil(count / rowsPerPage));
   const page = Math.min(Math.max(1, Number.parseInt(params.get('page') ?? '1', 10) || 1), pages);
-  const showPage = <T,>(items: readonly T[]) => items.slice((page - 1) * pageSize, page * pageSize);
+  const showPage = <T,>(items: readonly T[]) => items.slice((page - 1) * rowsPerPage, page * rowsPerPage);
   const appDetail = referencePages.find((app) => appRoute ? appPath(app) === location.pathname.replace(/\/$/, '') : app.id === params.get('app'));
   const section = params.get('section');
   const appSection = section === 'flows' && appDetail?.flows.length ? 'flows'
@@ -406,7 +412,7 @@ export function App() {
       <a className="brand" href="/" aria-label="Native Index home"><img src="/mark.svg" alt="" /><span>Native Index</span></a>
       <form className="search-box" role="search" action="/explore" onSubmit={appDetail || appRoute ? undefined : (event) => event.preventDefault()}>
         <Search size={19} />
-        <input name="q" ref={searchRef} value={appDetail || appRoute ? appSearch : query} aria-label="Search references" placeholder={view === 'apps' ? 'Search apps and patterns' : 'Search references'} onChange={(event) => appDetail || appRoute ? setAppSearch(event.target.value) : update({ q: event.target.value }, 'replace')} />
+        <input name="q" ref={searchRef} value={appDetail || appRoute ? appSearch : query} aria-label="Search references" placeholder={view === 'apps' ? 'Search apps' : 'Search references'} onChange={(event) => appDetail || appRoute ? setAppSearch(event.target.value) : update({ q: event.target.value }, 'replace')} />
         {(appDetail || appRoute ? appSearch : query) ? <button type="button" className="icon-button clear-search" aria-label="Clear search" onClick={() => { if (appDetail || appRoute) setAppSearch(''); else update({ q: undefined }, 'replace'); searchRef.current?.focus(); }}><X size={16} /></button> : <kbd><Command size={12} /> K</kbd>}
       </form>
       <nav className="library-nav" aria-label="Library navigation">
@@ -425,7 +431,7 @@ export function App() {
         {Boolean(appDetail.gallery?.length) && <button aria-current={appSection === 'gallery' ? 'page' : undefined} onClick={() => update({ section: 'gallery' })}><Folder size={19} /> Source gallery</button>}
       </nav>
       {appSection === 'screens' && <section className="app-page-section" id="app-screens"><div className="catalog-heading"><h2>Screens</h2><span>{appDetail.screens.length}</span></div>
-        {appDetail.screens.length ? <div className="screen-grid">{appDetail.screens.map((screen) => <ScreenTile key={screen.id} app={appDetail} screen={screen} open={open} />)}</div> : <div className="media-notice"><Info size={19} /><div><strong>App screens pending</strong>{Boolean(appDetail.gallery?.length) && <p>Publisher images are in Source gallery.</p>}</div></div>}
+        {appDetail.screens.length ? <div className="screen-grid">{appDetail.screens.map((screen) => <ScreenTile key={screen.id} app={appDetail} screen={screen} open={open} />)}</div> : <div className="media-notice"><Info size={19} /><div><strong>No verified app screens yet</strong>{Boolean(appDetail.gallery?.length) && <p><button className="text-button" onClick={() => update({ section: 'gallery' })}>View source gallery <ArrowRight /></button></p>}</div></div>}
       </section>}
       {appSection === 'flows' && appDetail.flows.length > 0 && <section className="app-page-section"><div className="catalog-heading"><h2>Flows</h2><span>{appDetail.flows.length}</span></div>
         <div className="flow-grid">{appDetail.flows.map((flow) => <FlowTile key={flow.id} app={appDetail} flow={flow} open={open} />)}</div>
@@ -442,13 +448,13 @@ export function App() {
 
       {view === 'saved' ? <div className="return-row"><button className="text-button" onClick={() => update({ view: undefined, q: undefined })}><ArrowLeft /> Back to library</button><span>{count} {countLabel}{count === 1 ? '' : 's'}</span></div> : <>
         <nav className="view-nav" aria-label="Browse by reference type">
-          {tabs.map(({ id, label, icon: Icon }) => <button key={id} aria-current={view === id ? 'page' : undefined} onClick={() => update({ view: id === 'apps' ? undefined : id })}><Icon size={17} />{label}</button>)}
+          {tabs.map(({ id, label, icon: Icon }) => <button key={id} aria-current={view === id ? 'page' : undefined} onClick={() => update({ view: id === 'apps' ? undefined : id, component: undefined })}><Icon size={17} />{label}</button>)}
         </nav>
         <div className="filter-row">
           <div className="filter-controls">
-            <button className={`chip ${isExpressive ? 'chip--selected' : 'chip--tonal'}`} aria-pressed={isExpressive} onClick={() => update({ design: isExpressive ? undefined : expressive })}>
-              {isExpressive ? <Check size={16} /> : <Layers3 size={16} />} {expressive}
-            </button>
+            {featuredStyles.map((style) => <button key={style} className={`chip ${design === style ? 'chip--selected' : ''}`} aria-pressed={design === style} onClick={() => update({ design: design === style ? undefined : style })}>
+              {design === style && <Check size={16} />} {style}
+            </button>)}
             <Dropdown label="Category" value={appliedFilters.category} className={`chip ${category ? 'chip--selected' : ''}`} options={categoryOptions} onChange={(value) => update({ category: value })} />
             <button className={`chip ${filters ? 'chip--selected' : ''}`} onClick={() => setDraftFilters(appliedFilters)}><SlidersHorizontal size={16} /> Filters{filters ? ` (${filters})` : ''}</button>
             {filters > 0 && <button className="text-button reset-button" onClick={clearFilters}>Clear filters</button>}
@@ -456,6 +462,12 @@ export function App() {
           <span className="result-count" role="status">{count.toLocaleString('en-US')} {countLabel}{count === 1 ? '' : 's'}</span>
         </div>
       </>}
+      {view === 'apps' && <div className="catalog-heading catalog-browse">
+        <div className="catalog-scope" role="group" aria-label="App coverage">
+          {appAvailability.map(({ value, label }) => <button key={value} className="catalog-scope-option" aria-pressed={media === value} onClick={() => update({ media: value })}>{label}</button>)}
+        </div>
+        <div className="catalog-sort"><span>Sort</span><Dropdown label="Sort apps" className="sort-trigger" value={params.get('sort') === 'name' ? 'name' : ''} options={sortOptions} onChange={(value) => update({ sort: value })} /></div>
+      </div>}
 
       {view === 'saved' && <div className="collection-toolbar">
         <label><Folder size={19} /><select aria-label="Saved collection" value={activeCollection?.id ?? ''} onChange={(event) => update({ collection: event.target.value })}>
@@ -473,17 +485,16 @@ export function App() {
         {view === 'saved' && !query ? <Bookmark /> : <Search />}
         <h2>{view === 'saved' && !query ? 'Nothing saved yet' : view === 'flows' && !allFlows.length ? 'No recorded flows yet' : view === 'elements' && !elements.length ? 'No UI element tags yet' : 'No matching references'}</h2>
         <p>{view === 'saved' && !query ? 'Save a screen or flow to find it here later.' : view === 'flows' && !allFlows.length || view === 'elements' && !elements.length ? 'Browse the screenshot library in the meantime.' : 'Try another search or clear your filters.'}</p>
-        <button className="primary-button" onClick={() => view === 'saved' && !query ? update({ view: undefined }) : view === 'flows' && !allFlows.length || view === 'elements' && !elements.length ? update({ view: 'screens', q: undefined, ...noFilters }) : update({ q: undefined, ...noFilters })}>
-          {view === 'saved' && !query ? 'Browse the library' : view === 'flows' && !allFlows.length || view === 'elements' && !elements.length ? 'Browse screens' : 'Reset search'}
+        <button className="primary-button" onClick={() => view === 'saved' && !query ? update({ view: undefined }) : view === 'apps' && media === 'screens' ? update({ media: 'all' }) : view === 'flows' && !allFlows.length || view === 'elements' && !elements.length ? update({ view: 'screens', q: undefined, ...noFilters }) : update({ q: undefined, component: undefined, ...noFilters })}>
+          {view === 'saved' && !query ? 'Browse the library' : view === 'apps' && media === 'screens' ? 'Search all apps' : view === 'flows' && !allFlows.length || view === 'elements' && !elements.length ? 'Browse screens' : 'Reset search'}
         </button>
       </section> : <>
         {view === 'apps' && <section aria-label="App results">
-          <div className="catalog-heading"><h2>{query.trim() ? 'Matching apps' : 'Browse apps'}</h2><div className="catalog-sort"><span>Sort</span><Dropdown label="Sort apps" className="sort-trigger" value={params.get('sort') === 'name' ? 'name' : ''} options={sortOptions} onChange={(value) => update({ sort: value })} /></div></div>
           <div className="catalog-grid">{showPage(filteredApps).map((app) => <CatalogTile key={app.id} app={app} />)}</div>
         </section>}
         {view === 'screens' && <div className="screen-grid">{showPage(filteredScreens).map(({ app, screen }) => <ScreenTile key={screen.id} app={app} screen={screen} open={open} />)}</div>}
         {view === 'flows' && <div className="flow-grid">{showPage(filteredFlows).map(({ app, flow }) => <FlowTile key={flow.id} app={app} flow={flow} open={open} />)}</div>}
-        {view === 'elements' && <Elements groups={groups} selected={element} select={(value) => update({ element: value })} open={(screen, label) => open(screenTarget(screen), undefined, label)} />}
+        {view === 'elements' && <Elements groups={groups} selected={component} select={(value) => update({ component: value, element: undefined })} open={(screen, label) => open(screenTarget(screen), undefined, label)} />}
         {view === 'saved' && <>
           {visibleSavedScreens.length > 0 && <section className="saved-section"><h2>Screens</h2><div className="screen-grid">{visibleSavedScreens.map(({ app, screen }) => <ScreenTile key={screen.id} app={app} screen={screen} open={open} />)}</div></section>}
           {visibleSavedFlows.length > 0 && <section className="saved-section"><h2>Flows</h2><div className="flow-grid">{visibleSavedFlows.map(({ app, flow }) => <FlowTile key={flow.id} app={app} flow={flow} open={open} />)}</div></section>}
@@ -498,7 +509,7 @@ export function App() {
       </div>
       {view === 'apps' && elements.length > 0 && count > 0 && !query && !filters && <section className="pattern-section">
         <h2>Browse by UI element</h2>
-        <div className="pattern-links">{elements.slice(0, 4).map((label) => <button key={label} onClick={() => update({ view: 'elements', element: label })}><Component size={19} /><span>{label}</span><ArrowUpRight size={16} /></button>)}</div>
+        <div className="pattern-links">{elements.slice(0, 4).map((label) => <button key={label} onClick={() => update({ view: 'elements', component: label })}><Component size={19} /><span>{label}</span><ArrowUpRight size={16} /></button>)}</div>
       </section>}
     </main>}
 
@@ -527,6 +538,7 @@ export function App() {
         <div className="detail-media"><Capture screen={screenDetail.screen} region={focusedRegion} /></div>
         {screenDetail.screen.capture && <p>{screenDetail.screen.capture.device}{screenDetail.screen.capture.version && ` · Version ${screenDetail.screen.capture.version}`}</p>}
         {screenDetail.screen.origin === 'publisher-render' && <p>Publisher UI test render with sample content.</p>}
+        {screenDetail.screen.origin === 'publisher-screenshot' && <p>Reviewed screenshot from the app publisher.</p>}
         {screenDetail.screen.rights && <p>Image credit: <a href={screenDetail.screen.rights.evidence} target="_blank" rel="noreferrer">{screenDetail.screen.rights.credit}</a></p>}
         {screenDetail.screen.description && <p>{screenDetail.screen.description}</p>}
         {screenLabels.length > 0 && <div className="element-tags">{screenLabels.map((label) => <span key={label}>{label}</span>)}</div>}
@@ -537,7 +549,7 @@ export function App() {
         {relatedFlows.length > 0 && <><h3>Appears in</h3>{relatedFlows.map((flow) => <button className="related-flow" key={flow.id} onClick={() => open(flowTarget(flow), flow.steps.findIndex((step) => step.screenId === screenDetail.screen.id))}><Route />{flow.title}<ChevronRight /></button>)}</>}
       </div>}
       {flowDetail && <div className="detail-body flow-body">
-        <div className="flow-description"><h2>{flowDetail.flow.title}</h2><p>{flowDetail.app.name} · {flowDetail.flow.steps.length} steps{!flowDetail.app.sample && ' · Uses verified app screens'}</p></div>
+        <div className="flow-description"><h2>{flowDetail.flow.title}</h2><p>{flowDetail.app.name} · {flowDetail.flow.steps.length} steps{!flowDetail.app.sample && ' · Illustrated walkthrough'}</p></div>
         <div className="flow-view">
           <div className="detail-media">{activeScreen && <Capture screen={activeScreen} />}</div>
           <div className="flow-controls">

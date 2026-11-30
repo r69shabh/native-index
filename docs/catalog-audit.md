@@ -1,0 +1,44 @@
+# Native Index catalog audit and fix plan
+
+The library should give designers several real Android examples for a task as common as opening a menu, adding an item, changing a preference, or reading a confirmation. The app directory gives people a way to discover publishers and request coverage. Verified screens, flows, and component crops are the library.
+
+## Findings and fixes shipped in this checkout
+
+| Finding | Change | Remaining gap |
+| --- | --- | --- |
+| With 23 covered apps and 24 results per page, featured sorting put all verified app covers on the first page. | Explore starts with apps that have reviewed screens, 12 per page. The full directory and source-only listings have separate controls. Searching without an explicit scope includes the full directory. | 924 listings have source images only and 207 have no source images. Their availability must stay clear as coverage grows. |
+| An Expressive shortcut and ranking boost made the other Material families harder to find. | Material You, Material 3, and Expressive have equally prominent filters. Featured order rewards usable screens and walkthroughs across styles. | Recheck inherited design claims against the captured release. Store dynamic color and the Material generation as separate facts. Allow older Material families when a specific version is supported by evidence. |
+| The seed app list was a single directory, and a mix of raw UI and store artwork sat in Source gallery. | Visually reviewed 50 publisher screenshots across 16 apps from F-Droid, IzzyOnDroid, GitHub, Codeberg, and GitLab. Promoted genuine app screenshots and labeled another 57 marketing images as publisher previews. | The app directory still starts from the original list. Add independent sources for app discovery and record a separate publication basis for each asset. |
+| The UI Elements view had limited examples for common patterns. | Added reviewed bounds for groups including navigation drawers, dialogs, action grids, input fields, numeric keypads, and media controls. A component page shows its example count and the number of apps represented. | Audit each crop at full size and thumbnail size. Expand the patterns with the fewest distinct apps first. |
+| The existing flows cover too few tasks. | Added six illustrated walkthroughs for navigation, file sharing, remote input, recording, search, and adding a task. They use reviewed in-app screens. | Record actual journeys before using a recorded-flow label. The existing walkthroughs illustrate the steps from publisher screens. |
+
+See the [current coverage report](catalog-coverage.md) for counts by family and source. The same catalog supplies website results and the read-only design MCP. The [original directory](https://github.com/nyas1/Material-You-app-list) is credited for app discovery. Screen sources link to the publisher or the distributor that published the image.
+
+## P0 · Make media reproducible and publishable
+
+1. Inventory verified screens, first-result covers, logos, and landing media. For each asset, record the package, version if known, origin, original URL, image hash, credit, and evidence for publication. A screenshot can pass the visual review while publication evidence is still pending. Keep those two review states independent.
+2. Use the existing contribution compiler for assets approved for redistribution. Generate a screenshot derivative for display and an appropriately sized derivative for the MCP from the same approved original. Keep originals immutable and store normalized bounds separately from the image. Use compressed, responsive previews on browse pages.
+3. Verify the release from a clean checkout. The imported image directories are ignored by Git and a regular build can pass without them. Build from approved, pinned media and fail release checks when a visible route has missing files or an image URL returns the SPA HTML. For entries awaiting approval, publish the app record and official source link.
+4. Keep the public hosting and stale MCP documentation issues from the main audit as release blockers. Run the site on Firebase Spark and measure first-page image transfer on a cold load.
+
+## P1 · Fill the catalog by pattern and design family
+
+Run one review queue for publisher assets already collected and one capture queue for missing states. Start with **12 more apps with complete coverage**, adding at least **36 accepted screens, 12 observed flows, and 30 component examples**. Allocate the batch across Material You, Material 3, and publisher-confirmed Expressive. Select **at least four apps in each family** and prioritize Navigation, Productivity, Media, and Utilities. Keep candidates available in search with their evidence status.
+
+| Source | Role | First work |
+| --- | --- | --- |
+| [F-Droid app catalog and Fastlane assets](https://f-droid.org/en/docs/All_About_Descriptions_Graphics_and_Screenshots/) | Independent app discovery, Android package IDs, upstream metadata, and publisher-supplied images | Find new file, notes, and tool apps by package. Review menu, sorting, search, and empty states. Deduplicate screenshots mirrored across stores. |
+| [IzzyOnDroid](https://apt.izzysoft.de/fdroid/) | Additional discovery and upstream builds | Find native apps outside the original directory and verify the package against the upstream release. Prioritize utilities, accessibility, and tracking apps. |
+| [Metrolist releases](https://github.com/MetrolistGroup/Metrolist/releases), [KDE's Android source](https://invent.kde.org/network/kdeconnect-android), [Batt on GitLab](https://gitlab.com/narektor/batt), and [Searxist on Codeberg](https://codeberg.org/Linerly/searxist) | Primary publisher sources for releases, classification evidence, and raw assets | Prefer versioned publisher images over a mirror when their content matches. Capture Metrolist search through queue, KDE device actions with demo devices, and Searxist search states with sample results. |
+| [Android device or emulator capture](https://developer.android.com/tools/adb#screencap) and publisher submissions | Real UI for missing screens and flows | Record AirSync permissions and discovery, Algidy inventory creation, Boxlore search and playback, Fossify Calendar event creation, and AntennaPod subscription and queue with cleared sample content. Seek approved direct captures for Blockit and 1Money. |
+
+Accept a screen after checking it comes from an identified native Android UI, has a descriptive state name, and shows the actual viewport. Trim external margins only when the viewport is recoverable without cutting controls, important text, or Android system UI. Keep the original, update the transform used for crops, and recheck every crop against the display derivative. Keep perspective mockups, layouts with marketing headlines, collages, and incompletely visible phones in the source gallery. Exclude personal data and check embedded photos, illustrations, and sample content independently.
+
+Each flow should have a clear beginning, transition, and result, with one step per visible state. Record context and any device or accessibility prerequisites. Keep the illustrated walkthrough label if the evidence is a collection of separate publisher screenshots. For elements, record the actual bounds and link to the fully framed context. Prioritize drawers, overflow menus, context menus, bottom sheets, tabs, search suggestions, selection controls, error messages, and empty states. Target three distinct apps for each of the ten most common patterns before increasing the number of pattern names.
+
+## P2 · Make new coverage easy to find and maintain
+
+- Search app name and package, screen state, UI pattern, and flow goal from both Explore and the design MCP. Add aliases for terms like *hamburger menu*, *navigation drawer*, *overflow menu*, and *more options*. Use stable IDs and carry theme, source, version, and app context across all result types.
+- Add package-based deduplication for independent discovery imports. Keep multiple source links when they confirm different facts. Review high-priority existing classifications first, especially cases where screenshots predate a redesign. Track Native Android implementation evidence and Material family evidence independently.
+- Extend the contribution form and compiler to accept several screens with individual credits, crop bounds, and an ordered flow. Support a structured fallback when the IDE cannot open the form. Preview the resulting diff and test the end-to-end draft workflow with a test repository.
+- Gate releases on rendered images beyond page one, working Material You and Material 3 filters, valid cross-links from screens to flows and components, and visible gallery labels. Check that website and MCP return the same accepted references. Test links with redirects, record persistent 404/410 responses, and retry timeouts or throttled responses separately.

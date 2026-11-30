@@ -571,6 +571,895 @@
           "height": 0.073
         }
       ]
+    },
+    "material-files-0af372b6d9543439": {
+      "kind": "screen",
+      "title": "Browse internal storage",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Top app bar",
+          "x": 0,
+          "y": 0.035,
+          "width": 1,
+          "height": 0.071
+        },
+        {
+          "element": "Floating action button",
+          "x": 0.786,
+          "y": 0.875,
+          "width": 0.188,
+          "height": 0.092
+        }
+      ]
+    },
+    "material-files-5dc3e866f56a26cf": {
+      "kind": "screen",
+      "title": "Storage navigation drawer",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Navigation drawer",
+          "x": 0,
+          "y": 0.033,
+          "width": 0.784,
+          "height": 0.9
+        }
+      ]
+    },
+    "material-files-f3584a34c0f19e38": {
+      "kind": "screen",
+      "title": "Folder properties",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Dialog",
+          "x": 0.076,
+          "y": 0.14,
+          "width": 0.843,
+          "height": 0.728
+        },
+        {
+          "element": "Tabs",
+          "x": 0.116,
+          "y": 0.217,
+          "width": 0.749,
+          "height": 0.052
+        }
+      ]
+    },
+    "material-files-d758508bba8d9a0b": {
+      "kind": "screen",
+      "title": "Appearance and file-list settings",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Toggle",
+          "x": 0.83,
+          "y": 0.391,
+          "width": 0.13,
+          "height": 0.049
+        }
+      ]
+    },
+    "material-files-e4ab8bf68e02ec8a": {
+      "kind": "screen",
+      "title": "Browse internal storage in dark theme",
+      "theme": "Dark",
+      "origin": "publisher-screenshot"
+    },
+    "kde-connect-80336be0eca9d90d": {
+      "kind": "screen",
+      "title": "Paired device actions",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Action grid",
+          "x": 0.018,
+          "y": 0.113,
+          "width": 0.97,
+          "height": 0.423
+        }
+      ]
+    },
+    "kde-connect-0dfdce803990a39e": {
+      "kind": "screen",
+      "title": "Devices navigation drawer",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Navigation drawer",
+          "x": 0,
+          "y": 0,
+          "width": 0.779,
+          "height": 0.955
+        }
+      ]
+    },
+    "kde-connect-0f8e662a93c97657": {
+      "kind": "screen",
+      "title": "Remote input",
+      "theme": "Light",
+      "origin": "publisher-screenshot"
+    },
+    "kde-connect-e59c3272bb0bf597": {
+      "kind": "screen",
+      "title": "Plugin settings",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Toggle",
+          "x": 0.852,
+          "y": 0.147,
+          "width": 0.126,
+          "height": 0.041
+        }
+      ]
+    },
+    "kde-connect-dd896e2d1e470750": {
+      "kind": "screen",
+      "title": "Rename device",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Dialog",
+          "x": 0.049,
+          "y": 0.232,
+          "width": 0.902,
+          "height": 0.205
+        },
+        {
+          "element": "Text field",
+          "x": 0.112,
+          "y": 0.301,
+          "width": 0.77,
+          "height": 0.046
+        }
+      ]
+    },
+    "neo-store-b5594e15a4d0e377": {
+      "kind": "screen",
+      "title": "Latest releases",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Navigation bar",
+          "x": 0,
+          "y": 0.915,
+          "width": 1,
+          "height": 0.07
+        }
+      ]
+    },
+    "neo-store-40b4991dbe8fc289": {
+      "kind": "screen",
+      "title": "Sort and filter apps",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Radio group",
+          "x": 0.023,
+          "y": 0.122,
+          "width": 0.952,
+          "height": 0.147
+        },
+        {
+          "element": "Button group",
+          "x": 0.026,
+          "y": 0.941,
+          "width": 0.946,
+          "height": 0.047
+        }
+      ]
+    },
+    "fossify-recorder-ff932317a7d937f4": {
+      "kind": "screen",
+      "title": "Record audio",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Waveform",
+          "x": 0.047,
+          "y": 0.355,
+          "width": 0.906,
+          "height": 0.178
+        },
+        {
+          "element": "Button group",
+          "x": 0.405,
+          "y": 0.791,
+          "width": 0.478,
+          "height": 0.087
+        }
+      ]
+    },
+    "fossify-recorder-1703fa6f3561fd43": {
+      "kind": "screen",
+      "title": "Recordings and playback",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Mini player",
+          "x": 0,
+          "y": 0.687,
+          "width": 1,
+          "height": 0.207
+        },
+        {
+          "element": "Navigation bar",
+          "x": 0,
+          "y": 0.894,
+          "width": 1,
+          "height": 0.085
+        }
+      ]
+    },
+    "fossify-recorder-2c132f95a6ea6608": {
+      "kind": "screen",
+      "title": "Recording settings",
+      "theme": "Light",
+      "origin": "publisher-screenshot"
+    },
+    "fossify-recorder-2ef0b136586997aa": {
+      "kind": "screen",
+      "title": "Custom color picker",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Color picker",
+          "x": 0.077,
+          "y": 0.304,
+          "width": 0.851,
+          "height": 0.406
+        }
+      ]
+    },
+    "audire-1b48660b912886f7": {
+      "kind": "screen",
+      "title": "Ready to identify a song",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Navigation bar",
+          "x": 0,
+          "y": 0.878,
+          "width": 1,
+          "height": 0.084
+        }
+      ]
+    },
+    "audire-25beba2ce42a3b76": {
+      "kind": "screen",
+      "title": "Listening for a song",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Timer",
+          "x": 0.386,
+          "y": 0.687,
+          "width": 0.227,
+          "height": 0.062
+        }
+      ]
+    },
+    "audire-ba52d64ec873b609": {
+      "kind": "screen",
+      "title": "Ready to identify a song in dark theme",
+      "theme": "Dark",
+      "origin": "publisher-screenshot"
+    },
+    "exiferaser-e582919fd5b71d46": {
+      "kind": "screen",
+      "title": "Choose an image source in dark theme",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Action grid",
+          "x": 0.041,
+          "y": 0.475,
+          "width": 0.903,
+          "height": 0.227
+        }
+      ]
+    },
+    "exiferaser-806dd2838d7c49fc": {
+      "kind": "screen",
+      "title": "Choose an image source",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Action grid",
+          "x": 0.046,
+          "y": 0.48,
+          "width": 0.907,
+          "height": 0.234
+        }
+      ]
+    },
+    "searxist-a62232b06793dab8": {
+      "kind": "screen",
+      "title": "Choose a search instance",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "List item",
+          "x": 0.03,
+          "y": 0.27,
+          "width": 0.94,
+          "height": 0.066
+        }
+      ]
+    },
+    "searxist-585a0aae2bd30adb": {
+      "kind": "screen",
+      "title": "Search home",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Search bar",
+          "x": 0.079,
+          "y": 0.503,
+          "width": 0.841,
+          "height": 0.061
+        }
+      ]
+    },
+    "searxist-caa9545f394249e9": {
+      "kind": "screen",
+      "title": "Search suggestions",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Search suggestions",
+          "x": 0.031,
+          "y": 0.116,
+          "width": 0.938,
+          "height": 0.491
+        }
+      ]
+    },
+    "batt-cb7d1ada147a8487": {
+      "kind": "screen",
+      "title": "Battery health and charge cycles",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Card",
+          "x": 0.032,
+          "y": 0.297,
+          "width": 0.935,
+          "height": 0.121
+        }
+      ]
+    },
+    "tasky-694b095616db6d36": {
+      "kind": "screen",
+      "title": "Task list",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Checkbox list",
+          "x": 0.03,
+          "y": 0.112,
+          "width": 0.938,
+          "height": 0.255
+        }
+      ]
+    },
+    "tasky-bf54b84aee6d12fc": {
+      "kind": "screen",
+      "title": "Add task dialog",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Dialog",
+          "x": 0.1,
+          "y": 0.392,
+          "width": 0.803,
+          "height": 0.248
+        },
+        {
+          "element": "Text field",
+          "x": 0.157,
+          "y": 0.473,
+          "width": 0.681,
+          "height": 0.077
+        }
+      ]
+    },
+    "tasky-a425cd10b4ac25fe": {
+      "kind": "screen",
+      "title": "Edit task dialog",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Dialog",
+          "x": 0.089,
+          "y": 0.395,
+          "width": 0.82,
+          "height": 0.278
+        }
+      ]
+    },
+    "tasky-e62708043c3ac6e9": {
+      "kind": "screen",
+      "title": "Task list with completed items",
+      "theme": "Light",
+      "origin": "publisher-screenshot"
+    },
+    "pocket-mode-8ed4947f16a69a6d": {
+      "kind": "screen",
+      "title": "Pocket detection permissions",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Switch row",
+          "x": 0.026,
+          "y": 0.039,
+          "width": 0.947,
+          "height": 0.064
+        }
+      ]
+    },
+    "pocket-mode-0a8cd041d6cd8124": {
+      "kind": "screen",
+      "title": "Pocket detection sensitivity settings",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Slider",
+          "x": 0.045,
+          "y": 0.243,
+          "width": 0.889,
+          "height": 0.044
+        }
+      ]
+    },
+    "capod-f6bd1903fe66c2bc": {
+      "kind": "screen",
+      "title": "Device battery overview",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Card",
+          "x": 0.04,
+          "y": 0.088,
+          "width": 0.92,
+          "height": 0.368
+        }
+      ]
+    },
+    "capod-7122b186b21fb9dc": {
+      "kind": "screen",
+      "title": "Device battery and audio controls",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Button group",
+          "x": 0.069,
+          "y": 0.372,
+          "width": 0.862,
+          "height": 0.078
+        }
+      ]
+    },
+    "permission-pilot-dae914096d34d9be": {
+      "kind": "screen",
+      "title": "Permissions dashboard",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Navigation bar",
+          "x": 0,
+          "y": 0.918,
+          "width": 1,
+          "height": 0.073
+        }
+      ]
+    },
+    "permission-pilot-6271a1bba0149178": {
+      "kind": "screen",
+      "title": "Installed apps list",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Top app bar",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 0.078
+        }
+      ]
+    },
+    "permission-pilot-c88c197a4141b085": {
+      "kind": "screen",
+      "title": "App permissions and installation details",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Progress indicator",
+          "x": 0.04,
+          "y": 0.168,
+          "width": 0.599,
+          "height": 0.029
+        }
+      ]
+    },
+    "filester-fda260d7d17f0eaa": {
+      "kind": "screen",
+      "title": "File list",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Floating action button",
+          "x": 0.808,
+          "y": 0.887,
+          "width": 0.172,
+          "height": 0.079
+        }
+      ]
+    },
+    "filester-463b78b7cd8824d1": {
+      "kind": "screen",
+      "title": "File actions",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Button group",
+          "x": 0.026,
+          "y": 0.373,
+          "width": 0.947,
+          "height": 0.083
+        }
+      ]
+    },
+    "filester-6cff44d06c72456a": {
+      "kind": "screen",
+      "title": "Upload successful",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Dialog",
+          "x": 0.09,
+          "y": 0.417,
+          "width": 0.821,
+          "height": 0.215
+        }
+      ]
+    },
+    "filester-781934bd532abe4a": {
+      "kind": "screen",
+      "title": "File list in dark theme",
+      "theme": "Dark",
+      "origin": "publisher-screenshot"
+    },
+    "mint-calculator-40b64f8c27b38597": {
+      "kind": "screen",
+      "title": "Standard calculator",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Numeric keypad",
+          "x": 0.014,
+          "y": 0.39,
+          "width": 0.976,
+          "height": 0.558
+        }
+      ]
+    },
+    "mint-calculator-0ba4bb8af29a1423": {
+      "kind": "screen",
+      "title": "Angle converter",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Numeric keypad",
+          "x": 0.014,
+          "y": 0.51,
+          "width": 0.972,
+          "height": 0.44
+        }
+      ]
+    },
+    "expensy-ae7d432d0827f234": {
+      "kind": "screen",
+      "title": "Spending overview",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Card",
+          "x": 0.044,
+          "y": 0.105,
+          "width": 0.912,
+          "height": 0.13
+        }
+      ]
+    },
+    "expensy-0219becd19735fd2": {
+      "kind": "screen",
+      "title": "Accounts and balances",
+      "theme": "Dark",
+      "origin": "publisher-screenshot"
+    },
+    "expensy-815aae174bf356c3": {
+      "kind": "screen",
+      "title": "Budget goals",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Card",
+          "x": 0.028,
+          "y": 0.111,
+          "width": 0.944,
+          "height": 0.155
+        }
+      ]
+    },
+    "expensy-128ddb2f8c358d9f": {
+      "kind": "screen",
+      "title": "Transaction list",
+      "theme": "Dark",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Filter chip",
+          "x": 0.023,
+          "y": 0.175,
+          "width": 0.972,
+          "height": 0.058
+        }
+      ]
+    },
+    "expensy-63c7ba5d9a5734f1": {
+      "kind": "screen",
+      "title": "Recurring expenses",
+      "theme": "Dark",
+      "origin": "publisher-screenshot"
+    },
+    "octi-6a1a8de1c71cd706": {
+      "kind": "screen",
+      "title": "Connected device dashboard",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Card",
+          "x": 0.03,
+          "y": 0.346,
+          "width": 0.942,
+          "height": 0.107
+        }
+      ]
+    },
+    "octi-5dd213afdb43ae8e": {
+      "kind": "screen",
+      "title": "Connected device dashboard in dark theme",
+      "theme": "Dark",
+      "origin": "publisher-screenshot"
+    },
+    "octi-befd373b84295887": {
+      "kind": "screen",
+      "title": "Shared files and device selection",
+      "theme": "Light",
+      "origin": "publisher-screenshot",
+      "regions": [
+        {
+          "element": "Filter chip",
+          "x": 0.04,
+          "y": 0.102,
+          "width": 0.851,
+          "height": 0.05
+        }
+      ]
+    },
+    "antennapod-4e9c451312473f2d": {
+      "kind": "promo"
+    },
+    "antennapod-da382f8981fe9fa0": {
+      "kind": "promo"
+    },
+    "antennapod-8776b2ff0369dab0": {
+      "kind": "promo"
+    },
+    "antennapod-f18b15d1b009c7cb": {
+      "kind": "promo"
+    },
+    "antennapod-2d21bf37f53fade0": {
+      "kind": "promo"
+    },
+    "fossify-calendar-dbe2af329779fe0b": {
+      "kind": "promo"
+    },
+    "fossify-calendar-75f380a2bb143624": {
+      "kind": "promo"
+    },
+    "fossify-calendar-956c928b2643d911": {
+      "kind": "promo"
+    },
+    "fossify-calendar-eaa73ae4a1e104aa": {
+      "kind": "promo"
+    },
+    "fossify-calendar-29c68f777405e580": {
+      "kind": "promo"
+    },
+    "openreads-4714eabdf8efb42b": {
+      "kind": "promo"
+    },
+    "openreads-c4a672abe8eac242": {
+      "kind": "promo"
+    },
+    "openreads-c30338e6bced265c": {
+      "kind": "promo"
+    },
+    "openreads-8beacc210af274f0": {
+      "kind": "promo"
+    },
+    "openreads-84c061e4772303b3": {
+      "kind": "promo"
+    },
+    "auxio-335b00517b089ab1": {
+      "kind": "promo"
+    },
+    "auxio-27a376e5aef8bb93": {
+      "kind": "promo"
+    },
+    "auxio-ce7fe884074a58a5": {
+      "kind": "promo"
+    },
+    "auxio-060e692284e9c3a9": {
+      "kind": "promo"
+    },
+    "auxio-0ab3aeca3aab086c": {
+      "kind": "promo"
+    },
+    "droid-ify-29d7d2cb17c4156f": {
+      "kind": "promo"
+    },
+    "droid-ify-46d58577240b61ec": {
+      "kind": "promo"
+    },
+    "droid-ify-e95752678e2e47e2": {
+      "kind": "promo"
+    },
+    "droid-ify-64eb446e527d8575": {
+      "kind": "promo"
+    },
+    "fossify-gallery-c8f3f801e130301d": {
+      "kind": "promo"
+    },
+    "fossify-gallery-c1c00ae8074989cb": {
+      "kind": "promo"
+    },
+    "fossify-gallery-2f63b2797b7804d8": {
+      "kind": "promo"
+    },
+    "fossify-gallery-5eb0a8d3275d990f": {
+      "kind": "promo"
+    },
+    "fossify-gallery-7a36fe468bd8bb51": {
+      "kind": "promo"
+    },
+    "image-toolbox-f0caecd02f86fe28": {
+      "kind": "promo"
+    },
+    "image-toolbox-f5b2e05a239a5142": {
+      "kind": "promo"
+    },
+    "image-toolbox-9d7c95acfb7fdf1f": {
+      "kind": "promo"
+    },
+    "image-toolbox-e5a3ca689fdf8978": {
+      "kind": "promo"
+    },
+    "image-toolbox-9af9c7f5b7d40d14": {
+      "kind": "promo"
+    },
+    "colorblendr-58ee5876f880e43f": {
+      "kind": "promo"
+    },
+    "colorblendr-f0b97344ca371465": {
+      "kind": "promo"
+    },
+    "colorblendr-88bb1e051c2e31aa": {
+      "kind": "promo"
+    },
+    "colorblendr-7580955cba720a89": {
+      "kind": "promo"
+    },
+    "colorblendr-ed1bd255593cc051": {
+      "kind": "promo"
+    },
+    "quillpad-a8dba8e133d93085": {
+      "kind": "promo"
+    },
+    "quillpad-33a595f31c8ad23f": {
+      "kind": "promo"
+    },
+    "quillpad-5a5a54d817904c44": {
+      "kind": "promo"
+    },
+    "quillpad-df2f4966eee0346f": {
+      "kind": "promo"
+    },
+    "pachli-678b1af664960c14": {
+      "kind": "promo"
+    },
+    "pachli-44c4792ca61cdfa1": {
+      "kind": "promo"
+    },
+    "pachli-a297af14c185b922": {
+      "kind": "promo"
+    },
+    "pachli-f01107286128cbc0": {
+      "kind": "promo"
+    },
+    "pachli-97c9327ab84e4854": {
+      "kind": "promo"
+    },
+    "snappr-fedeac786c9d4bdc": {
+      "kind": "promo"
+    },
+    "snappr-d5a85f9fca0eee75": {
+      "kind": "promo"
+    },
+    "snappr-c546b800f4f394a5": {
+      "kind": "promo"
+    },
+    "snappr-e0b525e4b2f066ae": {
+      "kind": "promo"
+    },
+    "twine-d728cf52ef26c2e6": {
+      "kind": "promo"
+    },
+    "twine-9fce1642b9e803b2": {
+      "kind": "promo"
+    },
+    "twine-a4e7a5af6dec3f9d": {
+      "kind": "promo"
+    },
+    "twine-f6c9b36e6701ead0": {
+      "kind": "promo"
+    },
+    "twine-d3fdd1f7f5e5acd6": {
+      "kind": "promo"
     }
   },
   "design": {

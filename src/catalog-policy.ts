@@ -15,7 +15,7 @@ export function designFor(tag: string | null, verified: boolean): DesignStyle {
 export function classifyImage({ origin, source }: { origin?: string; source: string }, reviewed?: ImageKind): ImageKind {
   if (reviewed) return reviewed;
   if (origin === 'emulator' || origin === 'publisher-render') return 'screen';
-  return new URL(source).hostname === 'play.google.com' ? 'promo' : 'unreviewed';
+  return URL.canParse(source) && new URL(source).hostname === 'play.google.com' ? 'promo' : 'unreviewed';
 }
 
 export function validRegion({ x, y, width, height }: Region) {

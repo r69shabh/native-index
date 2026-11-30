@@ -506,6 +506,108 @@
           }
         ]
       }
+    ],
+    "material-files": [
+      {
+        "id": "material-files-find-a-storage-location",
+        "title": "Find a storage location",
+        "description": "An illustrated walkthrough of the file list and storage drawer.",
+        "steps": [
+          {
+            "screenId": "material-files-0af372b6d9543439",
+            "action": "Open the navigation menu from the file list."
+          },
+          {
+            "screenId": "material-files-5dc3e866f56a26cf",
+            "action": "Choose a storage location or jump directly to a folder."
+          }
+        ]
+      }
+    ],
+    "kde-connect": [
+      {
+        "id": "kde-connect-open-remote-input",
+        "title": "Use a phone as a remote touchpad",
+        "description": "An illustrated walkthrough of paired device actions and remote input.",
+        "steps": [
+          {
+            "screenId": "kde-connect-80336be0eca9d90d",
+            "action": "Open a paired device and select Remote input."
+          },
+          {
+            "screenId": "kde-connect-0f8e662a93c97657",
+            "action": "Use the touch area to control the pointer on the paired device."
+          }
+        ]
+      }
+    ],
+    "fossify-recorder": [
+      {
+        "id": "fossify-recorder-record-and-play-audio",
+        "title": "Record and play audio",
+        "description": "An illustrated walkthrough of the recorder and playback controls.",
+        "steps": [
+          {
+            "screenId": "fossify-recorder-ff932317a7d937f4",
+            "action": "Stop the recording to save the clip."
+          },
+          {
+            "screenId": "fossify-recorder-1703fa6f3561fd43",
+            "action": "Open Recordings and select a clip to play it."
+          }
+        ]
+      }
+    ],
+    "searxist": [
+      {
+        "id": "searxist-start-a-search",
+        "title": "Start a search",
+        "description": "An illustrated walkthrough from an empty search to query suggestions.",
+        "steps": [
+          {
+            "screenId": "searxist-585a0aae2bd30adb",
+            "action": "Tap the search field and start typing."
+          },
+          {
+            "screenId": "searxist-caa9545f394249e9",
+            "action": "Select a suggested query or submit the typed search."
+          }
+        ]
+      }
+    ],
+    "tasky": [
+      {
+        "id": "tasky-add-a-list-item",
+        "title": "Add a task to the list",
+        "description": "An illustrated walkthrough of the task list and add dialog.",
+        "steps": [
+          {
+            "screenId": "tasky-e62708043c3ac6e9",
+            "action": "Choose Add task from the list."
+          },
+          {
+            "screenId": "tasky-bf54b84aee6d12fc",
+            "action": "Enter the task name and choose Add."
+          }
+        ]
+      }
+    ],
+    "filester": [
+      {
+        "id": "filester-open-file-sharing-actions",
+        "title": "Open file sharing actions",
+        "description": "An illustrated walkthrough of a file list and its inline actions.",
+        "steps": [
+          {
+            "screenId": "filester-fda260d7d17f0eaa",
+            "action": "Select a file in the list."
+          },
+          {
+            "screenId": "filester-463b78b7cd8824d1",
+            "action": "Choose Share or Copy address from the expanded row."
+          }
+        ]
+      }
     ]
   },
   "categories": {

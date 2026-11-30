@@ -20,7 +20,7 @@ export type Capture = {
   tags?: readonly string[];
   capture?: { device: string; version?: string };
   imageKind?: ImageKind;
-  origin?: 'publisher-render' | 'emulator' | 'device';
+  origin?: 'publisher-render' | 'publisher-screenshot' | 'emulator' | 'device';
   rights?: { basis: string; credit: string; evidence: string };
   frame?: 'rounded-device';
   regions?: readonly Region[];
@@ -142,7 +142,14 @@ const reviewedScreens: Record<string, Record<string, { title: string; theme: str
 const reviewedFlows: Record<string, readonly Flow[] | undefined> = curated.flows;
 const reviewedCategories: Record<string, string | undefined> = curated.categories;
 const iconsByApp: Record<string, { file: string; source: string } | undefined> = indexedIcons;
-const mediaReviews = quality.screens as Record<string, { kind: ImageKind; theme?: Capture['theme']; frame?: Capture['frame']; regions?: Region[] } | undefined>;
+const mediaReviews = quality.screens as Record<string, {
+  kind: ImageKind;
+  title?: string;
+  theme?: Capture['theme'];
+  origin?: 'publisher-screenshot';
+  frame?: Capture['frame'];
+  regions?: Region[];
+} | undefined>;
 const reviewedDescriptions: Record<string, string | undefined> = quality.descriptions;
 const designReviews = quality.design as Record<string, { style: DesignStyle; source: string; note: string } | undefined>;
 
@@ -165,12 +172,12 @@ const imported = indexedApps.map<CatalogApp>((entry) => {
   const images = (media?.screens ?? []).map<Capture>((screen) => {
     const review = reviewedScreens[entry.id]?.[screen.id];
     const quality = mediaReviews[screen.id];
-    const origin = screen.capture ? 'emulator' : screen.origin === 'publisher-render' ? screen.origin : undefined;
+    const origin = screen.capture ? 'emulator' : screen.origin === 'publisher-render' ? screen.origin : quality?.origin;
     const imageKind = classifyImage({ source: screen.source, origin }, quality?.kind);
     const regions = imageKind === 'screen' ? quality?.regions?.filter(validRegion) : undefined;
     return {
       id: screen.id,
-      title: imageKind === 'screen' ? review?.title ?? screen.title : screen.title,
+      title: imageKind === 'screen' ? quality?.title ?? review?.title ?? screen.title : screen.title,
       description: '',
       theme: imageKind === 'screen' ? quality?.theme ?? (review?.theme === 'Light' || review?.theme === 'Dark' ? review.theme : undefined) : undefined,
       elements: imageKind === 'screen' ? [...new Set([...(review?.elements ?? []), ...(regions ?? []).map((region) => region.element)])] : [],
@@ -224,8 +231,8 @@ for (const entry of contributed) {
 
 export const catalog: readonly CatalogApp[] = [...byApp.values()].sort((first, second) =>
   Number(second.screens.length > 0) - Number(first.screens.length > 0) ||
-  Number(second.design === 'Material 3 Expressive') - Number(first.design === 'Material 3 Expressive') ||
   second.flows.length - first.flows.length ||
+  second.screens.length - first.screens.length ||
   Number(Boolean(reviewedScreens[second.id])) - Number(Boolean(reviewedScreens[first.id])) ||
   first.name.localeCompare(second.name),
 );

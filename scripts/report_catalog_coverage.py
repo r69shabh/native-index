@@ -44,11 +44,21 @@ def main():
         quality["design"].get(app["id"], {}).get("style", classification.get(app["sourceTag"], "Unclassified"))
         for app in apps
     )
+    apps_by_design = Counter()
+    screens_by_design = Counter()
+    for app in apps:
+        screen_count = len(verified.get(app["id"], ()))
+        if screen_count:
+            design = quality["design"].get(app["id"], {}).get("style", classification.get(app["sourceTag"], "Unclassified"))
+            apps_by_design[design] += 1
+            screens_by_design[design] += screen_count
+    source_hosts = Counter(urlparse(screen["source"]).hostname or "Unknown" for screen in screens if kind(screen) == "screen")
     image_counts = Counter(map(kind, screens))
     counts = [
         ("Imported app entries", len(apps)),
         *designs.most_common(),
         ("Apps with verified screens", sum(bool(images) for images in verified.values())),
+        ("Apps with source gallery only", sum(bool(item["screens"]) and not verified[app_id] for app_id, item in media.items())),
         ("Verified screens", image_counts["screen"]),
         ("Publisher previews", image_counts["promo"]),
         ("Source images awaiting review", image_counts["unreviewed"]),
@@ -63,6 +73,13 @@ def main():
              "The [Material You app list](https://github.com/nyas1/Material-You-app-list) supplies imported entries. Material 3 Expressive requires explicit publisher evidence. Expressive candidates retain their original directory classification pending review. Material You tracks the directory’s reported dynamic-color support.", "",
              "| Coverage | Count |", "| --- | ---: |"]
     lines += [f"| {label} | {count:,} |" for label, count in counts]
+    lines += ["", "## Verified coverage by design family", "",
+              "| Family | Apps | Screens |", "| --- | ---: | ---: |"]
+    lines += [f"| {design} | {apps_by_design[design]:,} | {screens_by_design[design]:,} |" for design in designs]
+    lines += ["", "## Capture source coverage", "",
+              "| Source host | Verified screens |", "| --- | ---: |"]
+    lines += [f"| {host} | {count:,} |" for host, count in source_hosts.most_common()]
+    lines += ["", "See the [catalog audit and fix plan](catalog-audit.md) for capture priorities, review rules, and release gates."]
     lines += ["", "## Sources and media", "",
               "App entries retain their original source link and any matching linked references. Verified app screens come from device captures, direct publisher UI renders, or visual review of publisher files. Explore prioritizes those apps, and screen search and walkthroughs use verified imagery. Publisher previews and pending images appear separately in the source gallery.", "",
               "The linked Sysworx and Naverim lists returned 404. The archived AAGaming00 and CHNJohnHK lists and public Telegram posts were cross-checked where app links matched. Reddit references provided discovery context. Publisher attribution is recorded per asset.", "",
