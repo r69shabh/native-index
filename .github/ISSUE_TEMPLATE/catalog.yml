@@ -1,17 +1,36 @@
-name: Catalog correction
-description: Report an image, design classification, or component that needs review.
+name: Correct a catalog entry
+description: Report an inaccurate design tag, screen, crop, flow, or source.
 title: "[Catalog] "
+labels: ["catalog"]
 body:
   - type: input
     id: reference
     attributes:
-      label: Native Index link
+      label: App or reference
+      description: Paste the Native Index link or give the app name and Android package.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What needs review?
+      options:
+        - Design family
+        - Screen or source gallery
+        - Component crop
+        - Flow
+        - App details or source link
     validations:
       required: true
   - type: textarea
     id: correction
     attributes:
       label: What should change?
-      description: Include a publisher link or other public evidence when available. Leave personal data out.
+      description: Describe what you see and what should appear. Leave personal data out.
     validations:
       required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Publisher or source evidence
+      description: Add a release note, official app link, or screenshot of the relevant state if available.

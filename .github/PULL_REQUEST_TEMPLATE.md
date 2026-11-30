@@ -1,18 +1,27 @@
-## Catalog change
+## Summary
 
-App name, catalog ID, and official link
+<!-- Explain what changes and why. Link a related issue when there is one. -->
 
-## Screenshot provenance
+## Type of change
 
-Capture source, app version and device if available, and any sample data used
+- [ ] Catalog metadata or design classification
+- [ ] App, screen, component crop, or flow
+- [ ] Website or accessibility
+- [ ] IDE integration or MCP
+- [ ] Documentation or repository maintenance
 
-## Permission
+## Evidence
 
-Rights holder, attribution, and public permission or applicable license
+<!--
+Catalog metadata: include the app ID and official source or design evidence.
+Media: include the capture origin, version or device if known, credit, and redistribution evidence.
+Website: include before and after screenshots or a short reproduction when useful.
+MCP: include the tool and client tested. Remove account tokens and credentials.
+-->
 
-## Review
+## Verification
 
-- [ ] Each submitted screen depicts actual app UI and contains no personal data.
-- [ ] Each design classification is supported by the app or publisher.
-- [ ] Each component crop isolates the named element.
-- [ ] I ran `npm run contribution:check`, `npm test`, and `npm run build`.
+<!-- List checks you ran and any cases still to verify. -->
+
+- [ ] I reviewed the diff for private data, credentials, and unrelated changes.
+- [ ] I ran the applicable checks from CONTRIBUTING.md.

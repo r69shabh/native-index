@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or share an idea
+    url: https://github.com/r69shabh/native-index/discussions
+    about: Use Discussions for questions, ideas, or sharing how you use Native Index.
+  - name: Report a security issue privately
+    url: https://github.com/r69shabh/native-index/security/advisories/new
+    about: Use the private form for vulnerabilities or potential account and credential exposure.

@@ -574,6 +574,11 @@
     }
   },
   "design": {
+    "trainable": {
+      "style": "Material 3",
+      "source": "https://github.com/Emanuel5014/Trainable",
+      "note": "The publisher describes the Android app as using Material 3."
+    },
     "ilay-for-reddit": {
       "style": "Material 3 Expressive",
       "source": "https://github.com/bennybar/LuliReddit#readme",
