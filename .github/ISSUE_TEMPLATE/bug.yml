@@ -1,0 +1,35 @@
+name: Report a bug
+description: Report a reproducible website, accessibility, or MCP problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Website
+        - Accessibility
+        - Design MCP
+        - Contribution MCP
+        - Local setup
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the page or MCP tool and the smallest set of steps that reproduces the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Add browser or IDE, OS, and any relevant version or commit. Review logs or screenshots for secrets before attaching them.

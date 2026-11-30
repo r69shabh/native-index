@@ -21,6 +21,7 @@ test('catalog keeps unresolved source media out of verified screens and walkthro
   }
   assert.equal(classifyImage({ source: 'https://play.google.com/store/apps/details?id=example' }), 'promo');
   assert.equal(classifyImage({ source: 'https://example.org/screens.png' }), 'unreviewed');
+  assert.equal(classifyImage({ source: '' }), 'unreviewed');
   assert.equal(get('blockit').screens.length, 0);
   assert(get('blockit').gallery.every(({ imageKind }) => imageKind === 'promo'));
   assert(get('blockit').gallery.length);
@@ -28,7 +29,32 @@ test('catalog keeps unresolved source media out of verified screens and walkthro
   assert(get('boxlore').screens.length >= 6);
   assert(get('algidy').screens.length >= 2);
   assert(get('algidy').screens.every(({ capture }) => capture?.version));
+  assert(get('airsync').screens.length >= 5 && get('airsync').screens.every(({ capture }) => capture?.device));
+  assert(get('1money').screens.every(({ source }) => new URL(source).hostname !== 'play.google.com'));
   assert(get('ilay-for-reddit').screens.every(({ frame }) => frame === 'rounded-device'));
+});
+
+test('reviewed Material You and Material 3 references include independent sources, crops, and flows', () => {
+  const sources = new Set();
+  for (const id of ['material-files', 'kde-connect', 'tasky', 'searxist', 'batt', 'filester', 'mint-calculator']) {
+    const app = get(id);
+    assert(app.screens.length > 0, id);
+    for (const screen of app.screens) {
+      assert.equal(screen.origin, 'publisher-screenshot');
+      assert(!app.gallery.some(({ id }) => id === screen.id));
+      assert(new URL(screen.publisherImage).hostname);
+      sources.add(new URL(screen.source).hostname);
+    }
+    assert(app.screens.some(({ regions }) => regions?.length), id);
+  }
+  assert(sources.size >= 5);
+  assert(get('material-files').screens.some(({ regions }) => regions?.some(({ element }) => element === 'Navigation drawer')));
+  assert(get('kde-connect').flows.length > 0);
+  assert(get('kde-connect').screens.some(({ regions }) => regions?.some(({ element }) => element === 'Navigation drawer')));
+  assert(get('filester').flows.length > 0);
+  assert(get('antennapod').screens.length === 0 && get('antennapod').gallery.every(({ imageKind }) => imageKind === 'promo'));
+  assert(catalog.filter((app) => app.screens.length && app.design === 'Material You').length >= 12);
+  assert(catalog.filter((app) => app.screens.length && app.design === 'Material 3').length >= 8);
 });
 
 test('Expressive and Material You are distinct, and crops isolate part of the screen', () => {

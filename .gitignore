@@ -9,3 +9,6 @@ __pycache__/
 /public/catalog-icons/
 /.native-index-drafts/
 /public/coast.webp
+.env
+.env.*
+!.env.example

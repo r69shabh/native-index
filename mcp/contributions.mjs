@@ -35,6 +35,7 @@ const screen = z.object({
     credit,
     evidence: https,
   }).strict(),
+  tags: z.array(z.string().trim().min(2).max(48)).max(12).refine((tags) => new Set(tags.map((tag) => tag.toLowerCase())).size === tags.length, 'Use distinct screen tags.').optional(),
   regions: z.array(region).max(20).default([]),
 }).strict();
 

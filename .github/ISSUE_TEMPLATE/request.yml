@@ -1,0 +1,29 @@
+name: Request an Android reference
+description: Suggest an app, specific screen, component, or user flow to capture.
+title: "[Request] "
+labels: ["request: reference"]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Official app or publisher link
+      description: If you are requesting a pattern across apps, add a source when you have one.
+  - type: dropdown
+    id: reference
+    attributes:
+      label: Reference type
+      options:
+        - App
+        - Screen or state
+        - UI element
+        - Flow
+        - Updated capture
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What would you like to see?
+      description: Name the relevant screen, component, or task and the app version if known.
+    validations:
+      required: true

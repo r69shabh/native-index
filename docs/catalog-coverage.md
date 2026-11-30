@@ -7,16 +7,40 @@ The [Material You app list](https://github.com/nyas1/Material-You-app-list) supp
 | Imported app entries | 1,170 |
 | Material You | 852 |
 | Material 3 | 169 |
-| Expressive candidate | 144 |
-| Material 3 Expressive | 3 |
+| Expressive candidate | 143 |
+| Material 3 Expressive | 4 |
 | Unclassified | 2 |
-| Apps with verified screens | 22 |
-| Verified screens | 47 |
-| Publisher previews | 1,769 |
-| Source images awaiting review | 2,620 |
-| Publisher icons | 710 |
-| Illustrated walkthroughs | 3 |
+| Apps with verified screens | 39 |
+| Apps with source gallery only | 924 |
+| Verified screens | 102 |
+| Publisher previews | 1,826 |
+| Source images awaiting review | 2,513 |
+| Publisher icons | 1,042 |
+| Illustrated walkthroughs | 10 |
 | App entries without source images | 207 |
+
+## Verified coverage by design family
+
+| Family | Apps | Screens |
+| --- | ---: | ---: |
+| Material 3 Expressive | 4 | 14 |
+| Material You | 13 | 34 |
+| Material 3 | 9 | 27 |
+| Expressive candidate | 13 | 27 |
+| Unclassified | 0 | 0 |
+
+## Capture source coverage
+
+| Source host | Verified screens |
+| --- | ---: |
+| github.com | 53 |
+| f-droid.org | 28 |
+| apt.izzysoft.de | 11 |
+| raw.githubusercontent.com | 6 |
+| codeberg.org | 3 |
+| gitlab.com | 1 |
+
+See the [catalog audit and fix plan](catalog-audit.md) for capture priorities, review rules, and release gates.
 
 ## Sources and media
 

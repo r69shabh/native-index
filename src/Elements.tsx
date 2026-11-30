@@ -36,9 +36,11 @@ export function Elements({ groups, selected, select, open }: {
 }) {
   if (selected) {
     const group = groups.find((entry) => entry.label === selected);
+    const appCount = new Set(group?.examples.map(({ app }) => app.id)).size;
     return <section className="component-detail">
       <button className="text-button" onClick={() => select()}><ArrowLeft /> All UI elements</button>
       <h2>{selected}</h2>
+      {appCount > 0 && <p className="component-coverage">{appCount} {appCount === 1 ? 'app' : 'apps'}</p>}
       <div className="element-grid">{group?.examples.map(({ app, screen, region }, index) => <button
         className="element-tile" key={screen.id + index}
         aria-label={`View ${selected} in ${app.name}, ${screen.title}`}
